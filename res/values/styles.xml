@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Ground" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:colorBackground">@color/ground</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:colorControlHighlight">@color/touch</item>
+        <item name="android:textColorHighlight">@color/pick</item>
+        <item name="android:colorEdgeEffect">@color/quiet</item>
+        <!-- Our own field takes these; a web page draws its own and asks nobody. -->
+        <item name="android:textSelectHandle">@drawable/caret_mid</item>
+        <item name="android:textSelectHandleLeft">@drawable/caret_left</item>
+        <item name="android:textSelectHandleRight">@drawable/caret_right</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- The skin a page is shown through. It tells the page which scheme we
+         ask for, and it carries our own carets: a page is drawn inside this
+         theme, not inside the one the window was built with. -->
+    <style name="Day" parent="@android:style/Theme.Material.Light">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:textColorHighlight">@color/pick</item>
+        <!-- The glow at the end of a page and the wash of a press, grey on
+             purpose: a colour fixed here would disagree with the accent. -->
+        <item name="android:colorEdgeEffect">@color/quiet</item>
+        <item name="android:colorControlHighlight">@color/touch</item>
+        <!-- Our own field takes these; a web page draws its own and asks nobody. -->
+        <item name="android:textSelectHandle">@drawable/caret_mid</item>
+        <item name="android:textSelectHandleLeft">@drawable/caret_left</item>
+        <item name="android:textSelectHandleRight">@drawable/caret_right</item>
+    </style>
+
+    <style name="Night" parent="@android:style/Theme.Material">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:textColorHighlight">@color/pick</item>
+        <!-- The glow at the end of a page and the wash of a press, grey on
+             purpose: a colour fixed here would disagree with the accent. -->
+        <item name="android:colorEdgeEffect">@color/quiet</item>
+        <item name="android:colorControlHighlight">@color/touch</item>
+        <!-- Our own field takes these; a web page draws its own and asks nobody. -->
+        <item name="android:textSelectHandle">@drawable/caret_mid</item>
+        <item name="android:textSelectHandleLeft">@drawable/caret_left</item>
+        <item name="android:textSelectHandleRight">@drawable/caret_right</item>
+    </style>
+</resources>

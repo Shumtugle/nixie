@@ -1,0 +1,15 @@
+Google	https://www.google.com/search?q=%s
+Bing	https://www.bing.com/search?q=%s
+Brave Search	https://search.brave.com/search?q=%s
+Mojeek	https://www.mojeek.com/search?q=%s
+Qwant	https://www.qwant.com/?q=%s
+Swisscows	https://swisscows.com/en/web?query=%s
+DuckDuckGo	https://duckduckgo.com/?q=%s
+Startpage	https://www.startpage.com/sp/search?query=%s
+Ecosia	https://www.ecosia.org/search?q=%s
+MetaGer	https://metager.de/meta/meta.ger3?eingabe=%s
+Kagi	https://kagi.com/search?q=%s
+Yahoo	https://search.yahoo.com/search?p=%s
+Yandex	https://yandex.com/search/?text=%s
+Baidu	https://www.baidu.com/s?wd=%s
+Naver	https://search.naver.com/search.naver?query=%s

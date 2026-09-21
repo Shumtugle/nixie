@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same mark in one colour, for launchers that tint icons themselves. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M85,54A31,31 0 1 0 23,54A31,31 0 1 0 85,54ZM76.59,50.87A20.3,17.4 -23 1 0 39.21,66.73A20.3,17.4 -23 1 0 76.59,50.87Z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:pathData="M50.3,70.6L49.1,47.4" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:pathData="M47.9,46.2L66.8,70.9" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:pathData="M65.9,72.1L67.4,44.3" />
+</vector>

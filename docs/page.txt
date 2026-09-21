@@ -1,0 +1,89 @@
+# The whole page is this file. Blocks are separated by a line of ===
+# Fields are KEY: value; the text after a line of --- is the body.
+# Add a LANG block for every language module; nothing else needs changing.
+
+NAME: Nixie
+TAGLINE: A small Android browser, built with the platform and nothing else
+VERSION: 0.78.4
+APK: https://github.com/Shumtugle/nixie/releases/latest
+SOURCE: https://github.com/Shumtugle/nixie
+LICENCE: MIT
+---
+Nixie draws pages with the Android System WebView and builds its own window
+around it: one bar, one button, and screens of its own for everything a
+browser keeps. No account, no sync service, no telemetry. Nothing leaves the
+phone except what the pages ask for themselves.
+
+Android 8 and later. Built with the Android tools alone — no Gradle, no
+AndroidX, no libraries from anywhere.
+===
+PART: Pages
+---
+One bar at the bottom: the count of tabs, the address, a step back through
+the page's history, and one round button that knows what it is for — send,
+open the menu, or leave a screen. Nothing of the browser's floats over the
+page. Pull down to reload. Find on a page with a counter. Reading aloud at a
+speed you choose. Printing, and saving a page as a document. A start opens
+one home page or several at once, each in its own tab.
+===
+PART: Tabs
+---
+The counter in the corner opens the list. Tabs keep their history and their
+place on the page across a restart. A private tab writes nothing down, never
+takes cookies from other sites, and takes the cookies and stored data of the
+sites it visited with it when it closes.
+===
+PART: Reading
+---
+PDFs are laid out page under page, drawn as you reach them. Markdown is
+rendered, not stripped. Plain text, docx and odt are shown in the browser's
+own typography. Files handed over by other applications open the same way.
+===
+PART: News
+---
+Feeds you choose, read on the phone, newest first and three days back — once
+in a few hours, not endlessly. A catalogue of feeds by subject and place is
+included. The search forgives typos, grammatical endings, the wrong keyboard
+layout and Latin written for Cyrillic. Topics you hide are taken out before
+you see them.
+===
+PART: Day and night
+---
+Day shows a site the way its author meant it, whatever the phone's own theme
+says. At night you choose: the site's own dark face, with words too dark to
+read on it lifted until they can be, or its light face darkened evenly by the
+engine — for sites whose night face their author never read.
+===
+PART: The bench
+---
+What a site keeps on the phone and what it asked for, forgotten with two
+presses. What plays on the page and where it came from. Calm pages: no video
+that starts by itself, no bars that follow you. Cookies: a state for each
+site, a wipe at closing, cookies for other sites refused by default, and the
+jar of the site in front, open — search it, copy a value whole, take one out.
+===
+PART: Yours to carry
+---
+Settings, language and bookmarks with their shelves go into one file, to keep
+or to send. The bookmarks copy themselves after every change and keep their
+last five versions in a folder that outlives the application.
+===
+LANG: Русский
+FILE: https://raw.githubusercontent.com/Shumtugle/nixie/main/modules/ru.txt
+---
+The first module, kept beside the browser as its example.
+===
+LANG: English
+FILE:
+---
+Built in. Nothing to load: the browser speaks English until a module says
+otherwise.
+===
+PART: Translation
+---
+The browser does not translate and does not carry an engine for it. It hands
+the lines of a page to a translator installed beside it and puts the answers
+back into the same places, leaving the markup alone; a second press returns
+the page to its own words. Only the lines and two language names ever leave
+the browser. Where no translator is installed, nothing is shown and nothing
+points at a shop.

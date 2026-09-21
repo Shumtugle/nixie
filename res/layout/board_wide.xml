@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/board_skin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/board_back" />
+
+    <ImageView
+        android:id="@+id/board_lamp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/board_mask"
+        android:clipToOutline="true"
+        android:scaleType="fitXY" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="76dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="0dp">
+
+            <TextClock
+                android:id="@+id/board_clock"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:textSize="32sp"
+                android:textColor="#FFF2F1EE" />
+            <ImageView
+                android:id="@+id/board_sky"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="8dp"
+                android:src="@drawable/sky_cloud" />
+            <TextView
+                android:id="@+id/board_warm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:maxLines="1"
+                android:textSize="19sp"
+                android:textColor="#FFFFC46B" />
+
+        </LinearLayout>
+            <TextView
+                android:id="@+id/board_day"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="2"
+                android:textSize="11sp"
+                android:textColor="#FF6C6A66"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/board_charge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="11sp"
+                android:textColor="#FF6C6A66"
+                android:visibility="gone" />
+
+    </LinearLayout>
+    <FrameLayout
+        android:id="@+id/board_go"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_margin="16dp">
+
+        <ImageView
+            android:id="@+id/board_orb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/board_orb" />
+
+        <ImageView
+            android:id="@+id/board_glass"
+            android:layout_width="23dp"
+            android:layout_height="23dp"
+            android:layout_gravity="center"
+            android:src="@drawable/mark_glass" />
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nixie — a small Android browser</title>
+<meta name="description" content="Nixie: a small Android browser built with the platform alone. No account, no sync, no telemetry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#14110D;
+  --card:#1E1913;
+  --high:#2A231A;
+  --ink:#F2F1EE;
+  --soft:#B9B2A6;
+  --faint:#7E776C;
+  --amber:#F5B228;
+  --amber-soft:#FFE08A;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:90px;
+}
+/* The light of the browser's own screens: three lamps, nothing animated. */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60vw 60vw at 22% -6%, rgba(245,178,40,.14), transparent 62%),
+    radial-gradient(50vw 50vw at 88% 4%, rgba(245,178,40,.09), transparent 58%),
+    radial-gradient(70vw 70vw at 46% 88%, rgba(245,178,40,.05), transparent 68%);
+}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 20px}
+a{color:var(--amber);text-decoration:none}
+a:hover{color:var(--amber-soft)}
+
+header{padding:64px 0 10px}
+.mark{display:flex;align-items:center;gap:18px}
+.mark svg{width:72px;height:72px;flex:none}
+h1{font-size:40px;line-height:1;margin:0;font-weight:600;letter-spacing:-.5px}
+.tagline{color:var(--soft);font-size:17px;margin:10px 0 0}
+.bio p{color:var(--soft);margin:22px 0 0}
+
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 24px;border-radius:999px;
+  background:var(--card);color:var(--ink);font-size:16px;
+  border:1px solid transparent;
+}
+.pill:hover{background:var(--high);color:var(--ink)}
+.pill.go{background:var(--amber);color:#2A1B02;font-weight:500}
+.pill.go:hover{background:var(--amber-soft);color:#2A1B02}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;color:var(--faint);
+  font-family:var(--mono);font-size:13px}
+
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  font-weight:500;margin:56px 0 16px}
+.card{
+  background:var(--card);border-radius:26px;padding:22px 24px;margin:0 0 12px;
+}
+.card h3{margin:0 0 8px;font-size:19px;font-weight:600}
+.card p{margin:0;color:var(--soft);font-size:16px}
+
+.lang{display:flex;align-items:center;gap:16px}
+.lang .two{flex:1;min-width:0}
+.lang h3{margin:0;font-size:18px}
+.lang p{font-size:15px;margin:4px 0 0}
+.lang .take{flex:none}
+.builtin{color:var(--faint);font-family:var(--mono);font-size:13px;flex:none}
+
+footer{margin:64px 0 0;color:var(--faint);font-size:14px}
+footer a{color:var(--soft)}
+.miss{color:var(--faint);font-family:var(--mono);font-size:14px}
+@media (max-width:520px){
+  h1{font-size:32px}
+  .mark svg{width:56px;height:56px}
+  header{padding:40px 0 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mark">
+    <!-- The browser's own mark: a lit cathode in a disc hollowed like a cell. -->
+    <svg viewBox="0 0 108 108" aria-hidden="true">
+      <defs><clipPath id="disc"><circle cx="54" cy="54" r="35.5"/></clipPath></defs>
+      <g clip-path="url(#disc)">
+        <circle cx="54" cy="54" r="35.5" fill="#F5B228"/>
+        <path fill="#DB9111" fill-rule="evenodd" d="M0,0H108V108H0ZM86.09,68.32A34.2,33.4 -26 1 0 17.11,33.48A34.2,33.4 -26 1 0 86.09,68.32Z"/>
+        <path fill="#FFE08A" fill-opacity="0.55" fill-rule="evenodd" d="M0,0H108V108H0ZM90.66,50.7A34.6,33.7 -14 1 0 22.94,65.1A34.6,33.7 -14 1 0 90.66,50.7Z"/>
+        <ellipse cx="56.1" cy="57.2" rx="24.8" ry="21.9" transform="rotate(-17 56.1 57.2)" fill="#E8A21F"/>
+        <ellipse cx="57.9" cy="58.8" rx="20.3" ry="17.4" transform="rotate(-23 57.9 58.8)" fill="#B7650A"/>
+        <ellipse cx="60.6" cy="61.1" rx="12.7" ry="10.4" transform="rotate(-34 60.6 61.1)" fill="#7E3F03" fill-opacity="0.75"/>
+        <g fill="none" stroke="#4A2400" stroke-width="1">
+          <ellipse cx="57.2" cy="58.1" rx="18.2" ry="15.4" transform="rotate(-23 57.2 58.1)" stroke-opacity=".5"/>
+          <ellipse cx="58.9" cy="58.6" rx="6.4" ry="15.6" transform="rotate(-11 58.9 58.6)" stroke-opacity=".42"/>
+          <path d="M40.6,65.2C49.5,59.1 63.8,55.2 75.4,53.4" stroke-opacity=".42"/>
+        </g>
+        <g fill="none" stroke="#FFC23A" stroke-linecap="round">
+          <g stroke-opacity=".08" stroke-width="11"><path d="M49.6,70.1L48.4,46.9"/><path d="M47.2,45.7L66.1,70.4"/><path d="M65.2,71.6L66.7,43.8"/></g>
+          <g stroke-opacity=".13" stroke-width="7.5"><path d="M49.6,70.1L48.4,46.9"/><path d="M47.2,45.7L66.1,70.4"/><path d="M65.2,71.6L66.7,43.8"/></g>
+          <g stroke-opacity=".22" stroke-width="4.6"><path d="M49.6,70.1L48.4,46.9"/><path d="M47.2,45.7L66.1,70.4"/><path d="M65.2,71.6L66.7,43.8"/></g>
+        </g>
+        <g fill="none" stroke="#FFF3C8" stroke-width="2.3">
+          <path d="M50.3,70.6L49.1,47.4"/><path d="M47.9,46.2L66.8,70.9"/><path d="M65.9,72.1L67.4,44.3"/>
+        </g>
+      </g>
+    </svg>
+    <div>
+      <h1 id="v-name">Nixie</h1>
+      <p class="tagline" id="v-tagline"></p>
+    </div>
+  </div>
+
+  <div class="bio" id="v-bio"></div>
+
+  <div class="acts">
+    <a class="pill go" id="v-apk" href="#">Download the APK</a>
+    <a class="pill" id="v-source" href="#">Source</a>
+  </div>
+  <div class="meta" id="v-meta"></div>
+</header>
+
+<h2 id="h-parts">What it does</h2>
+<div id="v-parts"></div>
+
+<h2 id="h-langs">Languages</h2>
+<p class="miss" id="v-langnote">The interface is English; every other language is a module — one text file.
+Open a module's link in Nixie and it offers to take it.</p>
+<div id="v-langs"></div>
+
+<footer>
+  <p id="v-foot"></p>
+</footer>
+
+</div>
+
+<script>
+/* The page is this script and page.txt. Blocks are split on a line of ===,
+   fields are KEY: value, the body follows a line of ---. Nothing is built,
+   nothing is generated: edit the text file and the page has changed. */
+var FAIL = 'page.txt did not load. Served from GitHub Pages it will; opened as a bare file it will not.';
+
+function parse(raw){
+  var blocks = raw.replace(/\r/g,'').split(/^===\s*$/m);
+  function head(b){
+    var lines = b.replace(/^\s*\n/,'').split('\n');
+    var keep = [];
+    for (var i=0;i<lines.length;i++){ if(lines[i].indexOf('#')!==0) keep.push(lines[i]); }
+    b = keep.join('\n');
+    var i = b.indexOf('\n---');
+    var h = i<0 ? b : b.slice(0,i);
+    var body = i<0 ? '' : b.slice(i+4);
+    var out = {body: body.replace(/^\n+/,'').replace(/\s+$/,'')};
+    h.split('\n').forEach(function(ln){
+      var m = ln.match(/^([A-Z]+):\s*(.*)$/);
+      if (m) out[m[1].toLowerCase()] = m[2].trim();
+    });
+    return out;
+  }
+  var about = head(blocks[0]||'');
+  var parts = [], langs = [];
+  for (var i=1;i<blocks.length;i++){
+    var b = head(blocks[i]);
+    if (b.part) parts.push(b);
+    else if (b.lang) langs.push(b);
+  }
+  return {about:about, parts:parts, langs:langs};
+}
+
+function paragraphs(el, text){
+  el.innerHTML='';
+  (text||'').split(/\n\s*\n/).forEach(function(t){
+    if(!t.trim()) return;
+    var p=document.createElement('p');
+    p.textContent=t.trim().replace(/\n/g,' ');
+    el.appendChild(p);
+  });
+}
+
+function render(d){
+  var a=d.about;
+  document.getElementById('v-name').textContent = a.name || 'Nixie';
+  document.getElementById('v-tagline').textContent = a.tagline || '';
+  document.title = (a.name||'Nixie') + (a.tagline ? ' — ' + a.tagline : '');
+  paragraphs(document.getElementById('v-bio'), a.body);
+
+  var apk=document.getElementById('v-apk');
+  if (a.apk){ apk.href=a.apk; apk.textContent = a.version ? ('Download ' + a.version) : 'Download the APK'; }
+  else apk.style.display='none';
+  var src=document.getElementById('v-source');
+  if (a.source) src.href=a.source; else src.style.display='none';
+
+  var meta=document.getElementById('v-meta');
+  meta.innerHTML='';
+  [['version',a.version],['licence',a.licence],['android','8.0+']].forEach(function(pair){
+    if(!pair[1]) return;
+    var s=document.createElement('span');
+    s.textContent=pair[0]+' · '+pair[1];
+    meta.appendChild(s);
+  });
+
+  var parts=document.getElementById('v-parts');
+  parts.innerHTML='';
+  d.parts.forEach(function(p){
+    var c=document.createElement('div'); c.className='card';
+    var h=document.createElement('h3'); h.textContent=p.part; c.appendChild(h);
+    var body=document.createElement('div'); paragraphs(body,p.body);
+    while(body.firstChild) c.appendChild(body.firstChild);
+    parts.appendChild(c);
+  });
+  document.getElementById('h-parts').style.display = d.parts.length ? '' : 'none';
+
+  var langs=document.getElementById('v-langs');
+  langs.innerHTML='';
+  d.langs.forEach(function(l){
+    var c=document.createElement('div'); c.className='card lang';
+    var two=document.createElement('div'); two.className='two';
+    var h=document.createElement('h3'); h.textContent=l.lang; two.appendChild(h);
+    if(l.body){ var p=document.createElement('p'); p.textContent=l.body.replace(/\n/g,' '); two.appendChild(p); }
+    c.appendChild(two);
+    if(l.file){
+      var take=document.createElement('a');
+      take.className='pill take'; take.href=l.file; take.textContent='Take it';
+      c.appendChild(take);
+    } else {
+      var built=document.createElement('span');
+      built.className='builtin'; built.textContent='built in';
+      c.appendChild(built);
+    }
+    langs.appendChild(c);
+  });
+  document.getElementById('h-langs').style.display = d.langs.length ? '' : 'none';
+  document.getElementById('v-langnote').style.display = d.langs.length ? '' : 'none';
+
+  var foot=document.getElementById('v-foot');
+  foot.textContent='';
+  if(a.licence) foot.appendChild(document.createTextNode(a.licence + ' · '));
+  if(a.source){
+    var s=document.createElement('a'); s.href=a.source; s.textContent='source';
+    foot.appendChild(s);
+  }
+}
+
+fetch('page.txt',{cache:'no-cache'})
+  .then(function(r){ if(!r.ok) throw new Error('no'); return r.text(); })
+  .then(function(t){ render(parse(t)); })
+  .catch(function(){
+    var b=document.getElementById('v-bio');
+    b.innerHTML='';
+    var p=document.createElement('p'); p.className='miss'; p.textContent=FAIL;
+    b.appendChild(p);
+  });
+</script>
+</body>
+</html>

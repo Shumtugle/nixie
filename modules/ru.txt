@@ -1,0 +1,913 @@
+# a language for this browser
+# fill the empty lines and load the file back
+
+module Русский
+
+# new tab
+new_tab	Новая вкладка
+
+# add bookmark
+add_bookmark	Добавить закладку
+
+# share
+share	Поделиться
+
+# copy
+copy	Копировать
+
+# select all
+all_text	Выбрать всё
+
+# look it up
+look_up	Искать в интернете
+
+# read aloud
+read	Читать вслух
+
+# nothing to read here
+no_words	Здесь нечего читать
+
+# slower
+slower	Медленнее
+
+# faster
+faster	Быстрее
+
+# find on page
+find_page	Найти на странице
+
+# desktop version
+desktop	Версия для компьютера
+
+# mobile version
+mobile	Мобильная версия
+
+# text size
+text_size	Размер текста
+
+# try again
+retry	Повторить
+
+# home
+home	Домой
+
+# cannot reach it
+lost	Страница недоступна
+
+# not a safe connection
+unsafe	Небезопасное соединение
+
+# settings
+settings	Настройки
+
+# bookmarks
+bookmarks	Закладки
+
+# shelves
+shelves	Полки
+
+# all
+all	Все
+
+# new shelf
+new_shelf	Новая полка
+
+# name
+name	Название
+
+# words
+words	Слова
+
+# recent
+recent	Недавние
+
+# search
+search	Поиск
+
+# clear
+clear	Очистить
+
+# look
+look	Вид
+
+# the accent
+accent	Акцент
+
+# hue
+hue	Оттенок
+
+# richness
+richness	Насыщенность
+
+# brightness
+brightness	Яркость
+
+# how solid the bar is
+solidity	Непрозрачность панели
+
+# the ground
+ground	Цвет фона
+
+# the quick brown fox jumps over the lazy dog
+sample	Съешь же ещё этих мягких французских булок, да выпей чаю
+
+# widget
+widget	Виджет
+
+# the bench
+bench	Верстак
+
+# for taking a page apart
+bench_what	Разобрать страницу на части
+
+# pages without hooks
+calm	Спокойные страницы
+
+# no autoplay and no bars that follow you
+calm_what	Без автовоспроизведения и прилипающих панелей
+
+# what it keeps and what it asked for
+site_what	Что хранит и что запросил
+
+# colour and size
+look_what	Цвет и размер
+
+# on
+on	Вкл.
+
+# off
+off	Выкл.
+
+# one moment
+wait	Подождите
+
+# source
+source	Код страницы
+
+# as the server sent it
+as_sent	Как прислал сервер
+
+# this site
+site	Этот сайт
+
+# asked for
+asked	Запрошено
+
+# weather
+weather	Погода
+
+# feels
+feels	Ощущается как
+
+# wind
+wind	Ветер
+
+# wet
+wet	Влажность
+
+# sunburn
+sun	УФ-индекс
+
+# easy
+uv_low	Неопасно
+
+# take care
+uv_mid	Осторожно
+
+# hide
+uv_high	В тень
+
+# pressure
+press	Давление
+
+# light
+light	Световой день
+
+# air
+air	Воздух
+
+# aurora
+aurora	Северное сияние
+
+# place
+place	Место
+
+# find
+find	Найти
+
+# where I stand
+standing	Где я
+
+# here
+here	Здесь
+
+# nothing in the air today
+no_pollen	Сегодня пыльцы нет
+
+# alder
+alder	Ольха
+
+# birch
+birch	Берёза
+
+# grass
+grass	Злаки
+
+# mugwort
+mugwort	Полынь
+
+# dry
+dry	Сухо
+
+# raining
+raining	Идёт дождь
+
+# snowing
+snowing	Идёт снег
+
+# rain in
+rain_in	Дождь через
+
+# snow in
+snow_in	Снег через
+
+# maybe
+maybe	Возможно сияние
+
+# quiet
+quiet	Спокойно
+
+# today
+today	Сегодня
+
+# language
+language	Язык
+
+# inside
+inside	Внутри
+
+# what it is made of and what it did
+inside_what	Из чего сделан и что делал
+
+# licences
+licenses	Лицензии
+
+# untitled
+untitled	Без названия
+
+# this one cannot be saved
+no_file	Этот файл нельзя сохранить
+
+# close
+close	Закрыть
+
+# close all
+close_all	Закрыть все
+
+# log
+log	Журнал
+
+# none yet
+none	Пока пусто
+
+# save
+save	Сохранить
+
+# export
+export	Экспорт
+
+# import
+import	Импорт
+
+# use english
+use_english	Использовать английский
+
+# of
+of	из
+
+# module name
+module_name	Название модуля
+
+# search or address
+search_or_address	Поиск или адрес
+
+# done
+done	Готово
+
+# min
+min	мин
+
+# ok
+ok	ОК
+
+# cancel
+cancel	Отмена
+
+# leave this page?
+leave_page	Покинуть страницу?
+
+# open in a new tab
+open_new_tab	Открыть в новой вкладке
+
+# open image
+open_image	Открыть изображение
+
+# copy address
+copy_link	Копировать адрес
+
+# save image
+save_image	Сохранить изображение
+
+# media
+media	Медиа
+
+# video, sound and lists on this page
+media_what	Видео, звук и плейлисты этой страницы
+
+# video
+video	Видео
+
+# audio
+audio	Аудио
+
+# stream
+stream	Поток
+
+# playlist
+playlist	Плейлист
+
+# player
+player	Проигрыватель
+
+# on the page
+on_page	На странице
+
+# asked for by the page
+asked_net	Запросы страницы
+
+# linked from the page
+linked	Ссылки
+
+# named in the page description
+described	Из описания страницы
+
+# its address lives only in this tab
+fleeting	Адрес живёт только в этой вкладке
+
+# a live connection with no address
+no_address	Живое соединение без адреса
+
+# live
+live	Эфир
+
+# protected
+guarded	Защищено
+
+# playing
+playing	Играет
+
+# subtitles
+subtitles	Субтитры
+
+# other versions
+other_versions	Другие варианты
+
+# versions:
+versions_n	Вариантов:
+
+# entries:
+entries_n	Записей:
+
+# open
+open	Открыть
+
+# open in an app
+open_app	Открыть в приложении
+
+# nothing to play here
+nothing_plays	Здесь нечего воспроизвести
+
+# no application opens this
+no_app	Нет приложения, которое это откроет
+
+# its certificate has expired
+cert_expired	Срок сертификата истёк
+
+# its certificate belongs to another site
+cert_elsewhere	Сертификат выдан другому сайту
+
+# its certificate is signed by someone unknown
+cert_unknown	Сертификат подписан неизвестным центром
+
+# its certificate is not valid yet
+cert_early	Сертификат ещё не действует
+
+# its certificate was refused
+cert_refused	Сертификат отклонён
+
+# what it keeps here
+stored	Что сайт хранит
+
+# cookies
+cookies	Куки
+
+# storage
+storage	Хранилище
+
+# the page cache is shared by every site and is not cleared here
+cache_shared	Кэш страниц общий для всех сайтов, здесь он не стирается
+
+# forget this site
+forget_site	Забыть этот сайт
+
+# press again to forget
+forget_sure	Нажмите ещё раз, чтобы забыть
+
+# the site is forgotten
+forgotten	Сайт забыт
+
+# KB
+kb	КБ
+
+# MB
+mb	МБ
+
+# print
+print	Печать
+
+# camera
+camera	Камера
+
+# microphone
+microphone	Микрофон
+
+# files
+files	Файлы
+
+# help
+help	Справка
+
+# how it all works
+help_what	Как всё устроено
+
+# the bar
+help_bar_h	Панель
+
+# The field takes an address or words to look up. While you type, the round button sends them; otherwise it opens the menu. On a screen of ours it takes you back, and so does the system back. The small arrow beside it walks back through the page's history. A long press on the browser's icon on the home screen opens the news, the weather, the bookmarks or the tabs straight away.
+help_bar	В поле пишут адрес или слова для поиска. Пока вы пишете, круглая кнопка отправляет написанное, в остальное время открывает меню. На служебных экранах она ведёт назад, как и системное «назад». Маленькая стрелка рядом листает историю страницы. Долгое нажатие на значок браузера на домашнем экране сразу открывает новости, погоду, закладки или вкладки.
+
+# tabs
+help_tabs_h	Вкладки
+
+# The number at the left of the bar is how many tabs are open. Tap it to see them; tap a tab to go there, tap its cross or hold it to close it. A link opened in a new tab loads behind the one you are reading. After a restart the tabs come back with their history, so back still goes back. A private tab, from the menu, is left out of all that: what it reads is not written down, cookies from other sites are never taken in it, and when it closes the cookies and stored data of the sites it spoke to go with it — unless another tab still has them open, or you keep them on purpose.
+help_tabs	Число слева в панели — сколько вкладок открыто. Нажмите на него, чтобы увидеть вкладки; нажатие на вкладку открывает её, крестик или долгое нажатие — закрывает. Ссылка, открытая в новой вкладке, загружается позади той, что вы читаете. После перезапуска вкладки возвращаются вместе с историей, и «назад» по-прежнему ведёт назад. Приватная вкладка из меню во всём этом не участвует: прочитанное в ней не записывается, куки чужих сайтов в ней не принимаются никогда, а при закрытии куки и сохранённые данные сайтов, с которыми она говорила, уходят вместе с ней — если только их не держит открытыми другая вкладка и вы не храните их нарочно.
+
+# on a page
+help_page_h	На странице
+
+# Pull the page down from the very top to load it again. Hold a link or a picture to open it in a new tab or in a private one, copy its address, share it or save the picture. Hold words to pick them: the bar above them copies, looks up, finds on the page and shares, and a link keeps its own actions there. A question from a site comes up from below and always names the site. A saved file goes to the phone's folder for its kind — pictures, music, films, documents, everything else to downloads — into a folder named after the browser.
+help_page	Потяните страницу вниз от самого верха, чтобы загрузить её заново. Удерживайте ссылку или картинку, чтобы открыть её в новой вкладке или в приватной, скопировать адрес, поделиться или сохранить картинку. Удерживайте слова, чтобы выделить их: панель над ними копирует, ищет в интернете, находит на странице и делится, а у ссылки там же её собственные действия. Вопрос сайта поднимается снизу и всегда называет сайт. Сохранённый файл попадает в папку телефона для своего вида — картинки, музыка, видео, документы, всё остальное в загрузки — внутрь папки с именем браузера.
+
+# the menu
+help_menu_h	Меню
+
+# New tab and private tab, add or remove a bookmark, read aloud with its own speed, find on page, the desktop version of the page, share, print — keeping the page as a document is one of the printers — translate the page, when a translator is installed, and settings.
+help_menu	Новая вкладка и приватная вкладка, добавить или убрать закладку, чтение вслух со своей скоростью, поиск по странице, версия для компьютера, «поделиться», печать — сохранение документом это один из принтеров, — перевод страницы, когда переводчик установлен, и настройки.
+
+# bookmarks and shelves
+help_marks_h	Закладки и полки
+
+# A shelf is a name and a few words separated by commas. A bookmark stands on every shelf whose words appear in its address, its title or the page's own description; the chips above the list switch shelves. Recent keeps the last pages you opened.
+help_marks	Полка — это название и несколько слов через запятую. Закладка стоит на каждой полке, чьи слова встречаются в её адресе, заголовке или в описании самой страницы; чипы над списком переключают полки. «Недавние» хранят последние открытые страницы.
+
+# look
+help_look_h	Вид
+
+# The accent with its hue, richness and brightness, how solid the bar is, the size of the text, day or night for the pages and, at night, whether a site shows its own dark face or its light one darkened by the engine, whether the browser takes the whole screen, and how much of the wallpaper shows through the home screen widget.
+help_look	Акцент — его оттенок, насыщенность и яркость, непрозрачность панели, размер текста, день или ночь для страниц и — ночью — показывает ли сайт свою тёмную сторону или светлую, затемнённую движком, занимает ли браузер весь экран и насколько обои просвечивают сквозь виджет на домашнем экране.
+
+# weather
+help_weather_h	Погода
+
+# The card at the top of the settings opens the weather: the moment on one card, then the hours, then the days. A capsule turns to the accent only when its number asks something of you. No town is shipped with the browser: the first time, it asks the phone where it stands, and the place can be chosen by name at any time.
+help_weather	Карточка вверху настроек открывает погоду: сначала всё о текущей минуте, потом часы, потом дни. Капсула окрашивается акцентом, только когда её число чего-то от вас требует. Города в браузер не зашиты: в первый раз он спрашивает телефон, где тот стоит, а место можно в любой момент выбрать по названию.
+
+# the bench
+help_bench_h	Верстак
+
+# This site shows what the site keeps on the phone and what it asked for, and forgets it with two presses. Media lists what plays on the page and hands it to a player. Calm pages stop video that starts by itself and pin bars that follow you back into the page. Cookies gives each site a state of its own — kept whatever happens, forgotten when the browser closes, or never taken at all — and can wipe every other site's cookies at closing; cookies meant for other sites are refused there by default, which is what stops one shelf you looked at from following you across the web. The same page opens the jar of the site in front: every cookie it can be sent, by name, value and domain, to search, copy whole or take out one by one. Translation says whether a translator is installed and can prove the taking apart of a page without one. All of it is off until you switch it on, and one press at the foot of the bench puts all of it back as it was.
+help_bench	«Этот сайт» показывает, что сайт хранит на телефоне и что запрашивал, и забывает его двумя нажатиями. «Медиа» перечисляет, что на странице играет, и отдаёт это проигрывателю. «Спокойные страницы» останавливают видео, которое запустилось само, и возвращают на место панели, которые ездят за вами. «Куки» дают каждому сайту своё состояние — хранить при любом стирании, забывать при закрытии браузера или не пускать вовсе — и умеют стирать куки всех остальных сайтов при закрытии; куки для чужих сайтов там по умолчанию не пускаются, и именно это не даёт одной полке, на которую вы взглянули, ходить за вами по всему вебу. На той же странице открывается банка сайта, который перед вами: все куки, которые ему могут быть отправлены, — имя, значение и домен, — с поиском, копированием целиком и удалением по одной. «Перевод» говорит, установлен ли переводчик, и умеет показать разбор страницы без него. Всё это выключено, пока вы не включите, а одно нажатие внизу верстака возвращает всё как было.
+
+# language
+help_lang_h	Язык
+
+# The browser speaks English; every other language is a module. Open a module file from any page and the browser offers to take it; or fill in the words right here, or export the module, fill it in any text editor and import it back. A word left empty stays English.
+help_lang	Браузер говорит по-английски, любой другой язык — это модуль. Откройте файл модуля с любой страницы, и браузер предложит его взять; или заполните слова прямо здесь или выгрузите модуль, заполните его в любом текстовом редакторе и загрузите обратно. Незаполненное слово остаётся английским.
+
+# when something goes wrong
+help_log_h	Если что-то не так
+
+# Inside keeps the log of what the browser has been doing, and the licences. If the browser ever fell, the last fall is kept there too, with what led to it, until you clear it. Copy the log or save it, and send it along with a few words about what happened.
+help_log	В разделе «Внутри» — журнал того, что делал браузер, и лицензии. Если браузер когда-нибудь упал, там же хранится последнее падение с тем, что к нему привело, пока вы его не очистите. Скопируйте или сохраните журнал и отправьте его вместе с парой слов о том, что случилось.
+
+# downloads
+downloads	Загрузки
+
+# what the browser has fetched
+downloads_what	Что браузер скачал
+
+# pictures
+pictures	Изображения
+
+# music
+music	Музыка
+
+# documents
+documents	Документы
+
+# everything else
+other_files	Прочее
+
+# delete
+delete	Удалить
+
+# press again to delete
+delete_sure	Нажмите ещё раз, чтобы удалить
+
+# downloading
+running	Скачивается
+
+# waiting
+queued	В очереди
+
+# did not arrive
+failed	Не удалось
+
+# nothing downloaded yet
+no_downloads	Пока ничего не скачано
+
+# downloads
+help_files_h	Загрузки
+
+# Downloads, in the settings, lists everything the browser has fetched, by kind. A file still coming shows how far it has got and can be stopped; one that failed can be tried again; a finished one opens — a PDF page under page, markdown, text and word processor files as a page to read, all right here, anything else in the application the phone offers — goes to someone, or is deleted after a second press. A link to such a document is fetched and opened here at once, and so is a file handed over by another application — the file manager, the mail, a chat.
+help_files	Раздел «Загрузки» в настройках показывает всё, что скачал браузер, по видам. У файла, который ещё скачивается, видно, сколько пришло, и его можно остановить; неудавшийся можно повторить; готовый открывается — PDF страница под страницей, markdown, текст и файлы текстовых редакторов как страница для чтения, всё прямо здесь, остальное в приложении, которое предложит телефон, — отправляется кому-то или удаляется после второго нажатия. Ссылка на такой документ скачивается и сразу открывается здесь; так же открывается файл, отданный другим приложением — файловым менеджером, почтой, чатом.
+
+# this document cannot be read here
+unreadable	Этот документ здесь не открыть
+
+# what stays and what goes
+jar_what	Что остаётся, что уходит
+
+# as usual
+as_usual	Как все
+
+# keep
+kept_site	Хранить
+
+# keep out
+out_site	Не пускать
+
+# its cookies follow the choice below
+usual_what	Куки сайта живут по общему правилу ниже
+
+# its cookies survive every wipe, and so do those of its subdomains
+kept_what	Куки сайта переживают любое стирание, как и куки его поддоменов
+
+# its cookies are wiped after each of its pages, so it never remembers you
+out_what	Куки сайта стираются после каждой его страницы — он вас не запоминает
+
+# wipe at closing
+wipe_exit	Стирать при закрытии
+
+# cookies and stored data of every site not kept are wiped when the browser is closed, and again at the next start before any page is shown; the history of pages read is not touched by any of this
+wipe_what	Куки и сохранённые данные всех сайтов, кроме хранимых, стираются при закрытии браузера и ещё раз при следующем запуске, до первой страницы; истории прочитанных страниц это не касается
+
+# kept
+kept_list	Хранятся
+
+# kept out
+out_list	Не пускаются
+
+# forget at closing
+session_site	Забывать при закрытии
+
+# its cookies and what it stored go when the browser closes, even if nothing else is wiped: next time the site meets you as a stranger and asks its questions again
+session_what	Куки сайта и то, что он сохранил, уходят при закрытии браузера, даже если больше ничего не стирается: в следующий раз сайт встретит вас как незнакомца и снова задаст свои вопросы
+
+# forgotten at closing
+session_list	Забываются при закрытии
+
+# every other site
+every_site	Все остальные сайты
+
+# keep at closing
+wipe_never	Не стирать при закрытии
+
+# private
+veiled	Приватная
+
+# private tab
+veiled_tab	Приватная вкладка
+
+# open in a private tab
+open_veiled	Открыть в приватной вкладке
+
+# home pages
+home_pages	Домашние страницы
+
+# what a start opens, the first of them where a new tab goes
+home_what	Что открывается при запуске; первая из них — и для новой вкладки
+
+# address of a page
+page_address	Адрес страницы
+
+# add this page
+add_page	Добавить эту страницу
+
+# first
+first_page	Первая
+
+# make it first
+make_first	Сделать первой
+
+# home pages
+help_home_h	Домашние страницы
+
+# Home pages, in the settings, are what a start opens when there is nothing to bring back: one page, or several at once, each in its own tab. The first of them is also where a new tab goes; any other becomes the first in one press. The page in front can be added as it is.
+help_home	Раздел «Домашние страницы» в настройках — то, что открывается при запуске, когда возвращать нечего: одна страница или сразу несколько, каждая в своей вкладке. Первая из них — и та, что открывает новая вкладка; любая другая становится первой одним нажатием. Открытую страницу можно добавить как есть.
+
+# cookies for other sites
+others_cookies	Куки для чужих сайтов
+
+# keep out
+others_out	Не пускать
+
+# as the page asks
+others_in	Как просит страница
+
+# a page hands cookies to whoever it borrowed a picture or a button from, and one shelf you looked at once follows you across the web for weeks; kept out by default
+others_what	Страница отдаёт куки тем, у кого одолжила картинку или кнопку, и одна полка, на которую вы взглянули однажды, потом ходит за вами по всему вебу; по умолчанию не пускаются
+
+# what this site keeps here
+site_cookies	Что этот сайт здесь держит
+
+# a press copies the whole value; the cross takes the cookie out
+cookie_tap	Нажатие копирует значение целиком, крестик убирает куку
+
+# nothing from this site is in the jar
+no_cookies	От этого сайта здесь ничего нет
+
+# translate the page
+translate_page	Перевести страницу
+
+# the page in its own words
+own_words	Вернуть как было
+
+# the translator did not answer
+no_translator	Переводчик не ответил
+
+# translation
+translation	Перевод
+
+# a translator is installed; the page menu can hand it the words of a page
+translator_here	Переводчик установлен; меню страницы может отдать ему слова страницы
+
+# no translator is installed, and the browser does not translate by itself
+translator_none	Переводчика нет, а сам браузер не переводит
+
+# proving mode marks every line instead of translating it, to see how a page comes apart and goes back together
+proving_what	Проверочный режим помечает каждую строку вместо перевода — видно, как страница разбирается и собирается обратно
+
+# remove bookmark
+remove_bookmark	Убрать закладку
+
+# the last fall
+last_fall	Последнее падение
+
+# use this language?
+take_language	Использовать этот язык?
+
+# carry over
+carry	Перенос
+
+# settings, language and bookmarks in one file
+carry_what	Настройки, язык и закладки одним файлом
+
+# save a copy
+carry_save	Сохранить копию
+
+# load a copy
+carry_load	Загрузить копию
+
+# the file is not encrypted, only unreadable at a glance; there are no passwords, history, cookies or open tabs in it
+carry_note	Файл не зашифрован — он лишь нечитаем с первого взгляда; паролей, истории, кук и открытых вкладок в нём нет
+
+# take this copy?
+carry_take	Взять эту копию?
+
+# this is not a copy of this browser
+carry_bad	Это не копия этого браузера
+
+# the bookmarks also copy themselves after every change, the last five versions, into
+carry_auto	Закладки ещё и сами сохраняются после каждого изменения — пять последних версий — в папку
+
+# tabs
+tabs	Вкладки
+
+# empty ones
+unfilled	Незаполненные
+
+# news
+news	Новости
+
+# your own feeds, read on the phone
+news_what	Ваши ленты, прочитанные на телефоне
+
+# feeds
+feeds	Ленты
+
+# feeds:
+feeds_n	Лент:
+
+# my feeds
+my_feeds	Мои ленты
+
+# catalogue
+catalogue	Каталог
+
+# add
+add_feed	Добавить
+
+# address of a site or a feed
+feed_address	Адрес сайта или ленты
+
+# this site's feed
+site_feed	Лента этого сайта
+
+# no feed was found there
+no_feed	Ленты там не нашлось
+
+# add all
+add_all	Добавить все
+
+# remove all
+drop_all	Убрать все
+
+# read again
+refresh	Обновить
+
+# read at
+updated	Обновлено
+
+# no feeds yet: choose some in the catalogue, or add any site by its address
+no_feeds	Лент пока нет: выберите в каталоге или добавьте любой сайт по адресу
+
+# nothing in the last three days
+no_news	За последние три дня ничего
+
+# search the news
+search_news	Искать в новостях
+
+# hide topics
+hide_topics	Скрыть темы
+
+# politics
+topic_politics	Политика
+
+# conflicts
+topic_conflicts	Конфликты
+
+# health
+topic_health	Здоровье
+
+# violence
+topic_violence	Насилие
+
+# gossip
+topic_tabloid	Жёлтая пресса
+
+# crypto
+topic_crypto	Криптовалюты
+
+# celebrities
+topic_celebrities	Знаменитости
+
+# sports
+topic_sports	Спорт
+
+# artificial intelligence
+topic_ai	Искусственный интеллект
+
+# climate
+topic_climate	Климат
+
+# sexual misconduct
+topic_misconduct	Домогательства
+
+# news
+help_news_h	Новости
+
+# News, in the settings and on the icon, reads the feeds you chose, on the phone, newest first and three days back; a tap opens the article in the tab. Choose feeds from the catalogue by subject or place, or add any site by its address or the site in front. The search forgives typos, grammatical endings, the wrong keyboard layout and Latin for Cyrillic. Topics you hide are taken out before you see them. Your feeds are kept and copied like the bookmarks.
+help_news	Раздел «Новости» — в настройках и на значке — читает выбранные вами ленты прямо на телефоне, от новых к старым и за три дня; нажатие открывает статью во вкладке. Ленты выбираются в каталоге по темам и местам, любой сайт добавляется по адресу, а открытый — одним нажатием. Поиск прощает опечатки, падежные окончания, не ту раскладку и латиницу вместо кириллицы. Скрытые темы убираются ещё до показа. Ленты хранятся и сохраняются вместе с закладками.
+
+# the whole screen
+full_screen	Полный экран
+
+# on, the phone's clock and gestures are hidden and come back on a swipe; off, they keep their place
+full_what	Включено — часы и жесты телефона спрятаны и появляются по свайпу; выключено — остаются на месте
+
+# at night
+at_night	Ночью
+
+# the site's own dark
+night_by_site	Тёмная сторона сайта
+
+# darken it ourselves
+night_by_us	Затемнять самим
+
+# a site that has a dark face of its own shows it, and words too dark to read on it are lifted until they can be; when the whole face is that badly made, ask for the light one instead and let the engine darken it evenly
+night_what	Сайт со своей тёмной стороной показывает её, а слова, которые на ней не прочесть, высветляются до читаемых; если же вся сторона сделана так плохо, просите светлую и позвольте движку затемнить её ровно
+
+# reset
+reset	Сбросить
+
+# press again to reset
+reset_sure	Нажмите ещё раз, чтобы сбросить
+
+# both switches off, the cookie lists emptied, and the record of what sites asked for forgotten
+reset_what	Оба переключателя выключаются, списки кук очищаются, записи о том, что запрашивали сайты, забываются
+
+# geomagnetic activity
+geomagnetic	Геомагнитная активность
+
+# Weather and air from Open-Meteo, CC BY 4.0. The geomagnetic index from NOAA SWPC, public domain.
+sky_sources	Погода и воздух — Open-Meteo, CC BY 4.0. Геомагнитный индекс — NOAA SWPC, общественное достояние.
+
+# send
+carry_send	Отправить
+
+# carrying over
+help_carry_h	Перенос
+
+# Carry over, in the settings, saves the settings, the language and the bookmarks with their shelves as one file, to keep or to send straight from here by mail or chat. On another phone, load it there: the browser says what is in the copy and takes it when you agree. The open tabs stay as they are. The bookmarks also copy themselves after every change, keeping the last five versions in a folder of the browser that stays even if the browser is removed; the settings are copied only by hand, so trying a colour costs nothing.
+help_carry	Раздел «Перенос» в настройках сохраняет настройки, язык и закладки с полками одним файлом — сохранить или отправить прямо отсюда почтой или в чат. На другом телефоне загрузите его там же: браузер скажет, что в копии, и возьмёт её, когда вы согласитесь. Открытые вкладки остаются как были. Закладки ещё и сами сохраняются после каждого изменения — пять последних версий в папке браузера, которая остаётся, даже если браузер удалить; настройки сохраняются только вручную, так что попробовать другой цвет ничего не стоит.
+
+# Sunday
+sunday	Воскресенье
+
+# Monday
+monday	Понедельник
+
+# Tuesday
+tuesday	Вторник
+
+# Wednesday
+wednesday	Среда
+
+# Thursday
+thursday	Четверг
+
+# Friday
+friday	Пятница
+
+# Saturday
+saturday	Суббота
+
+# January
+january	января
+
+# February
+february	февраля
+
+# March
+march	марта
+
+# April
+april	апреля
+
+# May
+may	мая
+
+# June
+june	июня
+
+# July
+july	июля
+
+# August
+august	августа
+
+# September
+september	сентября
+
+# October
+october	октября
+
+# November
+november	ноября
+
+# December
+december	декабря
+
+# {w}, {d} {m}
+date_form	{w}, {d} {m}

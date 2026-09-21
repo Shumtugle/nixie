@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark: a disc seen a little from the side, hollowed in the middle
+     like a blood cell, and in the hollow the lit cathode of an indicator
+     tube. Behind the letter, the unlit cathodes are wire outlines of a
+     globe. Nothing in it is mirrored: every hollow sits off centre, every
+     outline is turned its own way, each stroke of the letter has its own
+     length and lean. The glow is flat, see-through strokes laid over each
+     other, drifting toward the lit shoulder, never a blur. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F5B228"
+        android:pathData="M89.5,54A35.5,35.5 0 1 0 18.5,54A35.5,35.5 0 1 0 89.5,54Z" />
+    <path android:fillColor="#DB9111" android:fillType="evenOdd"
+        android:pathData="M89.5,54A35.5,35.5 0 1 0 18.5,54A35.5,35.5 0 1 0 89.5,54ZM80.83,36.18A32.2,31.4 -28 1 0 23.97,66.42A32.2,31.4 -28 1 0 80.83,36.18Z" />
+    <path android:fillColor="#FFE08A" android:fillAlpha="0.72" android:fillType="evenOdd"
+        android:pathData="M89.5,54A35.5,35.5 0 1 0 18.5,54A35.5,35.5 0 1 0 89.5,54ZM87.3,49.73A32.1,31.2 -12 1 0 24.5,63.07A32.1,31.2 -12 1 0 87.3,49.73Z" />
+    <path android:fillColor="#E8A21F"
+        android:pathData="M79.82,49.95A24.8,21.9 -17 1 0 32.38,64.45A24.8,21.9 -17 1 0 79.82,49.95Z" />
+    <path android:fillColor="#B7650A"
+        android:pathData="M76.59,50.87A20.3,17.4 -23 1 0 39.21,66.73A20.3,17.4 -23 1 0 76.59,50.87Z" />
+    <path android:fillColor="#7E3F03" android:fillAlpha="0.75"
+        android:pathData="M71.13,54A12.7,10.4 -34 1 0 50.07,68.2A12.7,10.4 -34 1 0 71.13,54Z" />
+    <path android:strokeColor="#4A2400" android:strokeWidth="1" android:strokeAlpha="0.5"
+        android:pathData="M73.95,50.99A18.2,15.4 -23 1 0 40.45,65.21A18.2,15.4 -23 1 0 73.95,50.99Z" />
+    <path android:strokeColor="#4A2400" android:strokeWidth="1" android:strokeAlpha="0.42"
+        android:pathData="M65.18,57.38A6.4,15.6 -11 1 0 52.62,59.82A6.4,15.6 -11 1 0 65.18,57.38Z" />
+    <path android:strokeColor="#4A2400" android:strokeWidth="1" android:strokeAlpha="0.42"
+        android:pathData="M40.6,65.2C49.5,59.1 63.8,55.2 75.4,53.4" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="11" android:strokeAlpha="0.08" android:strokeLineCap="round"
+        android:pathData="M49.6,70.1L48.4,46.9" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="11" android:strokeAlpha="0.08" android:strokeLineCap="round"
+        android:pathData="M47.2,45.7L66.1,70.4" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="11" android:strokeAlpha="0.08" android:strokeLineCap="round"
+        android:pathData="M65.2,71.6L66.7,43.8" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="7.5" android:strokeAlpha="0.13" android:strokeLineCap="round"
+        android:pathData="M49.6,70.1L48.4,46.9" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="7.5" android:strokeAlpha="0.13" android:strokeLineCap="round"
+        android:pathData="M47.2,45.7L66.1,70.4" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="7.5" android:strokeAlpha="0.13" android:strokeLineCap="round"
+        android:pathData="M65.2,71.6L66.7,43.8" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="4.6" android:strokeAlpha="0.22" android:strokeLineCap="round"
+        android:pathData="M49.6,70.1L48.4,46.9" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="4.6" android:strokeAlpha="0.22" android:strokeLineCap="round"
+        android:pathData="M47.2,45.7L66.1,70.4" />
+    <path android:strokeColor="#FFC23A" android:strokeWidth="4.6" android:strokeAlpha="0.22" android:strokeLineCap="round"
+        android:pathData="M65.2,71.6L66.7,43.8" />
+    <path android:strokeColor="#FFF3C8" android:strokeWidth="2.3"
+        android:pathData="M50.3,70.6L49.1,47.4" />
+    <path android:strokeColor="#FFF3C8" android:strokeWidth="2.3"
+        android:pathData="M47.9,46.2L66.8,70.9" />
+    <path android:strokeColor="#FFF3C8" android:strokeWidth="2.3"
+        android:pathData="M65.9,72.1L67.4,44.3" />
+</vector>

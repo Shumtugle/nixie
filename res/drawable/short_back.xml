@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ground of every shortcut: the gold of the browser's own mark, lit
+     from the upper left and shaded to the lower right, nothing mirrored.
+     The launcher shows the central two thirds; the shading sits at their edge. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F5B228" android:pathData="M0,0H108V108H0Z" />
+    <path android:fillColor="#DB9111" android:fillType="evenOdd"
+        android:pathData="M0,0H108V108H0ZM82.34,35.91A34.2,33.4 -26 1 0 20.86,65.89A34.2,33.4 -26 1 0 82.34,35.91Z" />
+    <path android:fillColor="#FFE08A" android:fillAlpha="0.55" android:fillType="evenOdd"
+        android:pathData="M0,0H108V108H0ZM90.37,49.53A34.6,33.7 -14 1 0 23.23,66.27A34.6,33.7 -14 1 0 90.37,49.53Z" />
+</vector>

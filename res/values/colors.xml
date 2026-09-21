@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_back">#00000000</color>
+    <color name="ground">#FF000000</color>
+    <color name="accent">#FFFFC46B</color>
+    <color name="pick">#40FFC46B</color>
+    <!-- Neutral stand-ins for what the theme cannot follow: the accent is
+         chosen while the application runs, a theme is read once. -->
+    <color name="quiet">#FF8A8A8A</color>
+    <color name="touch">#29FFFFFF</color>
+</resources>
