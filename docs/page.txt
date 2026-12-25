@@ -1,10 +1,11 @@
 # The whole page is this file. Blocks are separated by a line of ===
 # Fields are KEY: value; the text after a line of --- is the body.
-# Add a LANG block for every language module; nothing else needs changing.
+# Add a LANG block for every language module and a NEWS block for every
+# release; nothing else needs changing.
 
 NAME: Nixie
 TAGLINE: A small Android browser, built with the platform and nothing else
-VERSION: 0.78.4
+VERSION: 0.79.2
 APK: https://github.com/Shumtugle/nixie/releases/latest
 SOURCE: https://github.com/Shumtugle/nixie
 LICENCE: MIT
@@ -16,6 +17,60 @@ phone except what the pages ask for themselves.
 
 Android 8 and later. Built with the Android tools alone — no Gradle, no
 AndroidX, no libraries from anywhere.
+===
+NEWS: 0.79
+DATE: 24 Sep 2026
+---
+A site can be put on the home screen under its own mark, opening straight
+into a tab. A Finnish module joins the Russian one. A new accent colour no
+longer shows through pages that draw no background of their own.
+===
+NEWS: 0.78
+DATE: 24 Sep 2026
+---
+At night, a choice: the site's own dark face, with words too dark to read on
+it lifted until they can be, or its light face darkened evenly by the engine.
+The tab count moved from the corner of the page into the bar, so nothing of
+the browser's floats over a site any more.
+===
+NEWS: 0.77
+DATE: 24 Sep 2026
+---
+The browser's side of translation: it hands the lines of a page to a
+translator installed beside it and puts the answers back, leaving the markup
+alone. Day now shows a site the way its author meant it, whatever the phone's
+own theme says.
+===
+NEWS: 0.76
+DATE: 17 Sep 2026
+---
+The cookie jar of the site in front, opened: every cookie it can be sent, by
+name, value and domain, to search, copy whole or take out one by one.
+===
+NEWS: 0.75
+DATE: 17 Sep 2026
+---
+The news moved out of the row of doors and became a card under the weather:
+how much has arrived, from how many feeds, read when.
+===
+NEWS: 0.74
+DATE: 17 Sep 2026
+---
+Home pages, one or several: a start opens them all, each in its own tab, and
+the first is where a new tab goes.
+===
+NEWS: 0.73
+DATE: 17 Sep 2026
+---
+Private tabs: nothing written down, and the cookies and stored data of the
+sites they visited go with them when they close. Cookies meant for other
+sites are refused by default.
+===
+NEWS: 0.70
+DATE: 17 Sep 2026
+---
+News: feeds you choose, read on the phone, newest first and three days back,
+with a search that forgives typos and the wrong keyboard layout.
 ===
 PART: Pages
 ---
@@ -72,6 +127,12 @@ LANG: Русский
 FILE: https://raw.githubusercontent.com/Shumtugle/nixie/main/modules/ru.txt
 ---
 The first module, kept beside the browser as its example.
+===
+LANG: Suomi
+FILE: https://raw.githubusercontent.com/Shumtugle/nixie/main/modules/fi.txt
+---
+Dates in the form Finnish writes them, weekdays and months as they stand
+inside a date.
 ===
 LANG: English
 FILE:

@@ -61,6 +61,17 @@ public final class Faces {
         }
     }
 
+    /** The face itself, or nothing. */
+    public static Bitmap face(Context context, String host) {
+        try {
+            File where = new File(nest(context), slug(host) + ".png");
+            return where.exists()
+                ? android.graphics.BitmapFactory.decodeFile(where.getPath()) : null;
+        } catch (RuntimeException broken) {
+            return null;
+        }
+    }
+
     /** The face as data, ready to drop straight into a page, or nothing. */
     public static String data(Context context, String host) {
         try {

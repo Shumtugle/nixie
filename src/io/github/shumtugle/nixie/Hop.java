@@ -19,6 +19,9 @@ public final class Hop extends Activity {
         Intent in = getIntent();
         Intent on = new Intent(this, Main.class);
         on.setAction(in == null ? null : in.getAction());
+        if (in != null && in.getData() != null) {
+            on.setData(in.getData());
+        }
         on.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
             | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(on);

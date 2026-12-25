@@ -1670,6 +1670,14 @@ public final class Main extends Activity {
                     }
                 }, null));
         }
+        made.add(pill(Words.s("to_home"), null, Tone.onSurface(), true,
+            new View.OnClickListener() {
+                public void onClick(View v) {
+                    calm();
+                    shut();
+                    toHome(web());
+                }
+            }, null));
         made.add(pill(Words.s("print"), null, Tone.onSurface(), true,
             new View.OnClickListener() {
                 public void onClick(View v) {
@@ -4001,6 +4009,88 @@ public final class Main extends Activity {
         turned.add(view);
     }
 
+    /**
+     * A site put on the home screen: its own mark on our ground, opening
+     * straight into a tab. Not an application and not pretending to be one —
+     * the browser still shows its bar, and the site still lives at its own
+     * address.
+     */
+    private void toHome(WebView view) {
+        if (view == null || view.getUrl() == null || !view.getUrl().startsWith("http")) {
+            return;
+        }
+        android.content.pm.ShortcutManager keeper =
+            getSystemService(android.content.pm.ShortcutManager.class);
+        if (keeper == null || !keeper.isRequestPinShortcutSupported()) {
+            flash(Glyph.SETTINGS, Words.s("no_app"));
+            return;
+        }
+        String url = view.getUrl();
+        String host = hostOf(view);
+        String title = titleOf(view);
+        String name = title == null || title.trim().length() == 0 ? host : title.trim();
+        if (name.length() > 24) {
+            name = name.substring(0, 23).trim() + "\u2026";
+        }
+        Intent go = new Intent(this, Hop.class);
+        go.setAction(Intent.ACTION_VIEW);
+        go.setData(Uri.parse(url));
+        android.content.pm.ShortcutInfo made = new android.content.pm.ShortcutInfo.Builder(
+            this, "site:" + url.hashCode())
+            .setShortLabel(host.length() > 0 ? host : name)
+            .setLongLabel(name)
+            .setIcon(android.graphics.drawable.Icon.createWithAdaptiveBitmap(plate(host)))
+            .setIntent(go)
+            .build();
+        try {
+            keeper.requestPinShortcut(made, null);
+            Trace.note("a site offered to the home screen");
+        } catch (RuntimeException broken) {
+            Trace.note("the home screen refused " + broken.getClass().getSimpleName());
+            flash(Glyph.SETTINGS, Words.s("no_app"));
+        }
+    }
+
+    /**
+     * The picture for a pinned site: the site's own face on our ground,
+     * or its first letter when it has no face. Drawn on the full icon grid,
+     * with everything that matters inside the part a launcher shows.
+     */
+    private android.graphics.Bitmap plate(String host) {
+        int side = dp(108);
+        android.graphics.Bitmap made = android.graphics.Bitmap.createBitmap(side, side,
+            android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas slate = new android.graphics.Canvas(made);
+        android.graphics.Paint brush = new android.graphics.Paint(
+            android.graphics.Paint.ANTI_ALIAS_FLAG);
+        brush.setColor(Tone.surface());
+        slate.drawCircle(side / 2f, side / 2f, side * 0.33f, brush);
+        brush.setStyle(android.graphics.Paint.Style.STROKE);
+        brush.setStrokeWidth(Math.max(2f, side * 0.014f));
+        brush.setColor(Tone.primary());
+        slate.drawCircle(side / 2f, side / 2f, side * 0.33f, brush);
+        brush.setStyle(android.graphics.Paint.Style.FILL);
+        android.graphics.Bitmap face = Faces.face(this, host);
+        if (face != null) {
+            float wide = side * 0.32f;
+            android.graphics.RectF box = new android.graphics.RectF(
+                (side - wide) / 2f, (side - wide) / 2f,
+                (side + wide) / 2f, (side + wide) / 2f);
+            slate.drawBitmap(face, null, box, new android.graphics.Paint(
+                android.graphics.Paint.FILTER_BITMAP_FLAG));
+        } else {
+            brush.setColor(Tone.primary());
+            brush.setTextAlign(android.graphics.Paint.Align.CENTER);
+            brush.setTextSize(side * 0.26f);
+            String letter = host.length() > 0
+                ? host.substring(0, 1).toUpperCase(java.util.Locale.ROOT) : "?";
+            android.graphics.Paint.FontMetrics lines = brush.getFontMetrics();
+            slate.drawText(letter, side / 2f,
+                side / 2f - (lines.ascent + lines.descent) / 2f, brush);
+        }
+        return made;
+    }
+
     private void carryPage() {
         show(Page.carry(), "nixie://carry/");
     }
@@ -4105,8 +4195,10 @@ public final class Main extends Activity {
             paintPick(tabs.get(i));
         }
         root.setBackgroundColor(Tone.surface());
+        /* Behind a page: paper or plain black, never our ground. A new colour
+           must not seep through the sites. */
         for (int i = 0; i < tabs.size(); i++) {
-            tabs.get(i).setBackgroundColor(Tone.surface());
+            tabs.get(i).setBackgroundColor(night ? 0xFF0B0B0B : 0xFFFFFFFF);
         }
         bar.setBackground(Tone.box(Tone.container(), dp(40), dp(0.5f)));
         blob.tint(Tone.primary(), Tone.onAccent());
@@ -5201,6 +5293,8 @@ public final class Main extends Activity {
             }
             String url = request.getUrl().toString();
             Trace.note("lost " + url + " " + problem.getErrorCode());
+            /* Drawn now, with the colours of now; going back to it later
+               shows the picture as it was taken. */
             view.loadDataWithBaseURL(url, Page.oops(Words.s("lost"), shortOf(url),
                 String.valueOf(problem.getDescription())), "text/html", "UTF-8", url);
         }

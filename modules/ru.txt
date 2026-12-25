@@ -471,8 +471,8 @@ help_page	Потяните страницу вниз от самого верх�
 # the menu
 help_menu_h	Меню
 
-# New tab and private tab, add or remove a bookmark, read aloud with its own speed, find on page, the desktop version of the page, share, print — keeping the page as a document is one of the printers — translate the page, when a translator is installed, and settings.
-help_menu	Новая вкладка и приватная вкладка, добавить или убрать закладку, чтение вслух со своей скоростью, поиск по странице, версия для компьютера, «поделиться», печать — сохранение документом это один из принтеров, — перевод страницы, когда переводчик установлен, и настройки.
+# New tab and private tab, add or remove a bookmark, read aloud with its own speed, find on page, the desktop version of the page, share, put the site on the home screen — its own mark, opening straight into a tab — print — keeping the page as a document is one of the printers — translate the page, when a translator is installed, and settings.
+help_menu	Новая вкладка и приватная вкладка, добавить или убрать закладку, чтение вслух со своей скоростью, поиск по странице, версия для компьютера, «поделиться», «на домашний экран» — знак сайта, открывающий его сразу во вкладке, — печать (сохранение документом это один из принтеров), перевод страницы, когда переводчик установлен, и настройки.
 
 # bookmarks and shelves
 help_marks_h	Закладки и полки
@@ -611,6 +611,9 @@ veiled_tab	Приватная вкладка
 
 # open in a private tab
 open_veiled	Открыть в приватной вкладке
+
+# put on the home screen
+to_home	На домашний экран
 
 # home pages
 home_pages	Домашние страницы
