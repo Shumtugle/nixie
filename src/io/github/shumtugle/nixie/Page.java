@@ -24,7 +24,7 @@ public final class Page {
                                   int fetched,
                                   String clock, String today, int charge, int degrees,
                                   int sky, int lines,
-                                  int fresh, int feeds, long read, java.util.List<String> from) {
+                                  String translation) {
         StringBuilder b = new StringBuilder();
         b.append(head(Words.s("settings")));
 
@@ -38,31 +38,6 @@ public final class Page {
             .append("</span><span class=cell><span class=juice style='width:")
             .append(charge < 0 ? 0 : charge).append("%'></span></span></span></div></a>");
 
-        /* The news stand apart from the doors, under the sky: a card with the
-           count of what has come, where from, and when it was read. Not a
-           headline in sight — this says whether to open, not what to think. */
-        b.append("<a class=wire href='nixie:news'><span class=flock>")
-            .append(sign("news", fresh == 0)).append("</span>")
-            .append("<span class=two><span class=name>").append(safe(Words.s("news")))
-            .append("</span><span class=host>");
-        if (feeds == 0) {
-            b.append(safe(Words.s("news_what")));
-        } else {
-            b.append(safe(Words.s("feeds_n"))).append(' ').append(feeds);
-            if (read > 0) {
-                b.append(" \u00B7 ").append(new java.text.SimpleDateFormat("HH:mm",
-                    java.util.Locale.ROOT).format(new java.util.Date(read)));
-            }
-        }
-        b.append("</span></span>");
-        for (int i = 0; i < from.size() && i < 5; i++) {
-            String host = from.get(i);
-            b.append("<span class=seed>")
-                .append(safe(host.length() > 0 ? host.substring(0, 1).toUpperCase() : "?"))
-                .append("</span>");
-        }
-        b.append("<span class=count>").append(fresh > 0 ? String.valueOf(fresh) : "\u2014")
-            .append("</span></a>");
         b.append(door("nixie:look", "look", Words.s("look"),
             Words.s("look_what"), false));
         b.append(door("nixie:marks", "marks", Words.s("bookmarks"),
@@ -74,6 +49,7 @@ public final class Page {
         b.append(door("nixie:grabs", "parcel", Words.s("downloads"),
             fetched > 0 ? String.valueOf(fetched) : Words.s("downloads_what"), false));
         b.append(door("nixie:engines", "search", Words.s("search"), engine, false));
+        b.append(door("nixie:turn", "turn", Words.s("translation"), translation, false));
         b.append(door("nixie:tongue", "tongue", Words.s("language"),
             Words.filled() + " " + Words.s("of") + " " + Words.total(), false));
         b.append(door("nixie:bench", "bench", Words.s("bench"),
@@ -172,10 +148,12 @@ public final class Page {
             b.append("<path d='M4 10.5 12 4l8 6.5'/>")
                 .append("<path d='M6.5 9.5V19a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9.5'/>")
                 .append("<path d='M10 20v-5h4v5'/>");
-        } else if ("news".equals(kind)) {
-            b.append("<path d='M5 5.5h11v13H6.5A1.5 1.5 0 0 1 5 17z'/>")
-                .append("<path d='M16 9h3v8.5a1.5 1.5 0 0 1-3 0'/>")
-                .append("<path d='M8 9h5'/><path d='M8 12h5'/><path d='M8 15h3'/>");
+        } else if ("turn".equals(kind)) {
+            /* One letter of ours, one of theirs, and the way between them. */
+            b.append("<path d='M3.5 12.5L7 4l3.5 8.5'/><path d='M4.8 9.6h4.4'/>")
+                .append("<path d='M13.5 11.5H21'/><path d='M17.2 9.5v2'/>")
+                .append("<path d='M19.6 11.5c-.6 3.6-2.8 6.4-6.1 8'/>")
+                .append("<path d='M15 14.6c1 2.2 3 4 5.8 4.9'/>");
         } else if ("carry".equals(kind)) {
             b.append("<path d='M4 8.5h13'/><path d='M13.5 5l3.5 3.5-3.5 3.5'/>")
                 .append("<path d='M20 15.5H7'/><path d='M10.5 12L7 15.5l3.5 3.5'/>");
@@ -216,8 +194,7 @@ public final class Page {
      * eye. They are not hidden because they are dangerous, but because a door
      * in the hall should lead somewhere everyone goes.
      */
-    public static String bench(String host, boolean calm, boolean wipe, int marked,
-                               boolean translator, boolean proving) {
+    public static String bench(String host, boolean calm, boolean wipe, int marked) {
         StringBuilder b = new StringBuilder();
         b.append(head(Words.s("bench")));
         b.append(door("nixie:site", "site", Words.s("site"),
@@ -233,20 +210,6 @@ public final class Page {
             : (marked > 0 ? String.valueOf(marked) : Words.s("off"));
         b.append(door("nixie:jar", "cookies", Words.s("cookies"),
             jar + " \u00B7 " + Words.s("jar_what"), false));
-        /* Translation is someone else's work: the bench only says whether
-           anyone is there to do it. */
-        b.append("<h2>").append(safe(Words.s("translation"))).append("</h2>");
-        b.append("<p class=quietline>")
-            .append(safe(Words.s(translator ? "translator_here" : "translator_none")))
-            .append("</p>");
-        b.append("<div class=acts>")
-            .append("<a class='pill").append(proving ? " go" : "")
-            .append("' href='nixie:proving?v=on'>").append(safe(Words.s("on"))).append("</a>")
-            .append("<a class='pill").append(proving ? "" : " go")
-            .append("' href='nixie:proving?v=off'>").append(safe(Words.s("off"))).append("</a>")
-            .append("</div><p class=quietline>").append(safe(Words.s("proving_what")))
-            .append("</p>");
-
         /* Everything on the bench, back as it was: the two switches off, the
            cookie lists and the record of what sites asked for emptied. */
         b.append("<div class=acts style='margin-top:22px'>")
@@ -1814,207 +1777,81 @@ public final class Page {
     }
 
     /**
-     * The news: the reader's feeds, newest first, what is hidden already
-     * taken out. A card for the state of things, a search that forgives,
-     * the topics to hide, and the items, each opening its article.
+     * Translation: what to read in, what is on the phone, and, when a page
+     * sent the reader here, the one press it waits for. A language on the
+     * phone translates the page in front when it is touched, whatever the
+     * page was taken for.
      */
-    public static String news(java.util.List<Wire.Item> items, int feeds, long updated,
-                              java.util.Set<String> hidden, String[] topics, boolean busy) {
-        String faint = Tone.hex(Tone.faint());
+    public static String turn(String into, java.util.List<String[]> targets,
+                              java.util.List<String[]> rows, boolean site,
+                              String need, String needName, long weight,
+                              String coming, int percent, String word) {
         StringBuilder b = new StringBuilder();
-        b.append(head(Words.s("news"), chips()
-            + ".kit{background:" + Tone.hex(Tone.container())
-            + ";border-radius:28px;padding:16px 18px 6px;margin:0 0 16px}"
-            + ".state{font-size:14px;color:" + faint + ";margin:0 2px 4px}"
-            + "input.find{margin:0 0 12px}"
-            + ".hideline{font-size:14px;color:" + faint + ";margin:2px 2px 12px;"
-            + "list-style:none;cursor:pointer}"
-            + "details.hide summary::-webkit-details-marker{display:none}"
-            + "details.hide summary::after{content:' \u25BE'}"
-            + "details.hide[open] summary::after{content:' \u25B4'}"
-            + "a.item{display:block;text-decoration:none;background:" + Tone.hex(Tone.container())
-            + ";border-radius:22px;padding:14px 18px;margin:0 0 8px;color:"
-            + Tone.hex(Tone.onSurface()) + "}"
-            + "a.item .src{font-size:12px;color:" + faint + ";margin-bottom:4px}"
-            + "a.item .ttl{font-size:17px;line-height:1.35}"
-            + "a.item .gist{font-size:14px;line-height:1.45;margin-top:6px;color:"
-            + Tone.hex(Tone.onVariant()) + ";display:-webkit-box;-webkit-line-clamp:3;"
-            + "-webkit-box-orient:vertical;overflow:hidden}"));
-        b.append("<div class=kit><p class=state>");
-        if (busy) {
-            b.append(safe(Words.s("wait")));
-        } else if (updated > 0) {
-            b.append(safe(Words.s("updated"))).append(' ').append(stampOf(updated));
-        }
-        b.append(" \u00B7 ").append(safe(Words.s("feeds_n"))).append(' ').append(feeds)
-            .append("</p><div class=acts>");
-        if (feeds > 0 && !busy) {
-            b.append("<a class='pill go' href='nixie:newsrefresh'>")
-                .append(safe(Words.s("refresh"))).append("</a>");
-        }
-        b.append("<a class=pill href='nixie:feeds'>").append(safe(Words.s("feeds")))
-            .append("</a></div></div>");
-
-        if (feeds == 0) {
-            b.append("<p style='color:").append(faint).append("'>")
-                .append(safe(Words.s("no_feeds"))).append("</p></body></html>");
-            return b.toString();
-        }
-
-        b.append("<input class=find id=q placeholder='").append(safe(Words.s("search_news")))
-            .append("'>");
-        /* The topics fold away: set once, they need not stand over the news. */
-        b.append("<details class=hide><summary class=hideline>")
-            .append(safe(Words.s("hide_topics")));
-        if (!hidden.isEmpty()) {
-            b.append(" \u00B7 ").append(hidden.size());
-        }
-        b.append("</summary><div class=chips>");
-        for (int i = 0; i < topics.length; i++) {
-            boolean on = hidden.contains(topics[i]);
-            b.append("<a class='chip").append(on ? " on" : "").append("' href='nixie:topic?id=")
-                .append(topics[i]).append("&on=").append(on ? 0 : 1).append("'>")
-                .append(safe(Words.s(topicKey(topics[i])))).append("</a>");
-        }
-        b.append("</div></details>");
-
-        if (items.isEmpty() && !busy) {
-            b.append("<p style='color:").append(faint).append("'>")
-                .append(safe(Words.s("no_news"))).append("</p>");
-        }
-        for (int i = 0; i < items.size(); i++) {
-            Wire.Item it = items.get(i);
-            b.append("<a class=item data-text='").append(safe(it.title + " " + it.gist + " "
-                + it.source)).append("' href='nixie:newsopen?u=")
-                .append(android.net.Uri.encode(it.link)).append("'>")
-                .append("<div class=src>").append(safe(it.source));
-            if (it.when > 0) {
-                b.append(" \u00B7 ").append(stampOf(it.when));
-            }
-            b.append("</div><div class=ttl>").append(safe(it.title)).append("</div>");
-            if (it.gist.length() > 0 && !it.gist.equals(it.title)) {
-                b.append("<div class=gist>").append(safe(it.gist)).append("</div>");
-            }
-            b.append("</a>");
-        }
-        b.append("<script>(function(){").append(fuzzy())
-            .append("sift(document.getElementById('q'),document.querySelectorAll('a.item'))")
-            .append("})()</script></body></html>");
-        return b.toString();
-    }
-
-    /** A topic's word in the dictionary. */
-    static String topicKey(String id) {
-        return "topic_" + ("sexual-misconduct".equals(id) ? "misconduct" : id);
-    }
-
-    /** Today by the clock, earlier days by the date, both in figures. */
-    private static String stampOf(long when) {
-        java.util.Calendar now = java.util.Calendar.getInstance();
-        java.util.Calendar at = java.util.Calendar.getInstance();
-        at.setTimeInMillis(when);
-        boolean today = now.get(java.util.Calendar.YEAR) == at.get(java.util.Calendar.YEAR)
-            && now.get(java.util.Calendar.DAY_OF_YEAR) == at.get(java.util.Calendar.DAY_OF_YEAR);
-        return new java.text.SimpleDateFormat(today ? "HH:mm" : "d.MM HH:mm", java.util.Locale.ROOT)
-            .format(new java.util.Date(when));
-    }
-
-    /**
-     * The reader's feeds and where more come from: an address typed in, the
-     * site in front, and the catalogue by subject and place.
-     */
-    public static String feeds(java.util.List<Wire.Feed> mine,
-                               java.util.List<Wire.Rubric> catalogue,
-                               java.util.Map<String, Integer> taken, boolean site) {
-        String faint = Tone.hex(Tone.faint());
-        StringBuilder b = new StringBuilder();
-        b.append(head(Words.s("feeds"), ".kit{background:" + Tone.hex(Tone.container())
-            + ";border-radius:28px;padding:16px 18px 6px;margin:0 0 18px}"
-            + ".cnt{flex:none;font-size:13px;color:" + faint + ";margin-left:auto}"
-            + ".cnt.lit{color:" + Tone.hex(Tone.primary()) + "}"
+        b.append(head(Words.s("translation"), ".kit{background:" + Tone.hex(Tone.container())
+            + ";border-radius:28px;padding:18px 20px;margin:0 0 8px}"
+            + ".kit .acts{margin:0}"
             + ".row .grow{flex:1;min-width:0}"
-            + "input.find{margin:0 0 12px}"));
-        b.append("<div class=kit><label>").append(safe(Words.s("feed_address"))).append("</label>")
-            .append("<input id=addr inputmode=url>")
-            .append("<div class=acts><a class='pill go' href='javascript:void(0)' onclick=\"")
-            .append("var v=document.getElementById('addr').value.trim();if(!v)return;")
-            .append("if(!/^https?:/i.test(v))v='https://'+v;")
-            .append("location.href='nixie:feedurl?u='+encodeURIComponent(v)\">")
-            .append(safe(Words.s("add_feed"))).append("</a>");
-        if (site) {
-            b.append("<a class=pill href='nixie:feedsite'>").append(safe(Words.s("site_feed")))
+            + ".plate{text-transform:uppercase;font-size:13px}"
+            + ".quietline{margin:0 0 16px}"
+            + ".way{height:6px;border-radius:3px;overflow:hidden;margin:14px 0 0;background:"
+            + Tone.hex(Tone.containerHigh()) + "}"
+            + ".way span{display:block;height:100%;border-radius:3px;background:"
+            + Tone.hex(Tone.primary()) + "}"));
+        b.append("<p class=quietline>").append(safe(Words.s("turn_what"))).append("</p>");
+        if (word.length() > 0) {
+            b.append("<div class=kit><span class=name>").append(safe(Words.s(word)))
+                .append("</span></div>");
+        }
+        if (coming != null) {
+            b.append("<div class=kit><span class=name>").append(safe(coming))
+                .append(" \u00B7 <span id=got>").append(percent).append("%</span></span>")
+                .append("<div class=way><span id=way style='width:").append(percent)
+                .append("%'></span></div><div class=acts><a class=pill href='nixie:turnstop'>")
+                .append(safe(Words.s("cancel"))).append("</a></div></div>")
+                .append("<script>function got(n){document.getElementById('got').textContent=n+'%';")
+                .append("document.getElementById('way').style.width=n+'%'}</script>");
+        } else if (need != null) {
+            b.append("<div class=kit><span class=name>").append(safe(Words.s("this_page")))
+                .append(" \u00B7 ").append(safe(needName)).append("</span><div class=acts>")
+                .append(weight > 0
+                    ? "<a class='pill go' href='nixie:turnfetch?v=" + need + "'>"
+                        + safe(Words.s("fetch")) + " \u00B7 " + safe(size(weight)) + "</a>"
+                    : "<a class='pill go' href='nixie:turnfrom?v=" + need + "'>"
+                        + safe(Words.s("translate_page")) + "</a>")
+                .append("</div></div>");
+        }
+        b.append("<h2>").append(safe(Words.s("turn_into"))).append("</h2><div class=acts>");
+        for (String[] t : targets) {
+            b.append("<a class='pill").append(t[0].equals(into) ? " go" : "")
+                .append("' href='nixie:turninto?v=").append(t[0]).append("'>").append(safe(t[1]))
                 .append("</a>");
         }
-        b.append("</div></div>");
-
-        b.append("<h2>").append(safe(Words.s("my_feeds"))).append(" \u00B7 ").append(mine.size())
-            .append("</h2>");
-        for (int i = 0; i < mine.size(); i++) {
-            Wire.Feed f = mine.get(i);
-            String host = Wire.host(f.url);
-            b.append("<div class=row><div class='card grow'><span class=plate>")
-                .append(safe(host.length() > 0 ? host.substring(0, 1) : "?"))
-                .append("</span><span class=two><span class=name>")
-                .append(safe(f.title.length() > 0 ? f.title : host))
-                .append("</span><span class=host>").append(safe(host))
-                .append(f.shelf.length() > 0 ? " \u00B7 " + safe(f.shelf) : "")
-                .append("</span></span></div><a class=drop href='nixie:feeddrop?u=")
-                .append(android.net.Uri.encode(f.url)).append("'>&#215;</a></div>");
-        }
-
-        b.append("<h2>").append(safe(Words.s("catalogue"))).append("</h2>");
-        b.append("<input class=find id=q placeholder='").append(safe(Words.s("find")))
-            .append("'>");
-        for (int i = 0; i < catalogue.size(); i++) {
-            Wire.Rubric r = catalogue.get(i);
-            Integer had = taken.get(r.name);
-            b.append("<a class=card data-text='").append(safe(r.name))
-                .append("' href='nixie:feedcat?i=").append(i).append("'>")
-                .append("<span class=two><span class=name>").append(safe(r.name))
-                .append("</span></span><span class='cnt").append(had != null ? " lit" : "")
-                .append("'>").append(had != null ? had + " / " : "").append(r.feeds.size())
-                .append("</span></a>");
-        }
-        b.append("<script>(function(){").append(fuzzy())
-            .append("sift(document.getElementById('q'),document.querySelectorAll('a.card[data-text]'))")
-            .append("})()</script></body></html>");
-        return b.toString();
-    }
-
-    /** One subject or place of the catalogue, feed by feed. */
-    public static String rubric(Wire.Rubric r, int index, java.util.Set<String> mine) {
-        StringBuilder b = new StringBuilder();
-        b.append(head(r.name, ".row .grow{flex:1;min-width:0}"
-            + "a.drop.on{background:" + Tone.hex(Tone.primary()) + ";color:"
-            + Tone.hex(Tone.onAccent()) + "}"));
-        int had = 0;
-        for (String u : r.feeds) {
-            if (mine.contains(u)) {
-                had++;
-            }
-        }
-        b.append("<div class=acts>");
-        if (had < r.feeds.size()) {
-            b.append("<a class='pill go' href='nixie:feedall?i=").append(index).append("'>")
-                .append(safe(Words.s("add_all"))).append("</a>");
-        }
-        if (had > 0) {
-            b.append("<a class=pill href='nixie:feednone?i=").append(index).append("'>")
-                .append(safe(Words.s("drop_all"))).append("</a>");
-        }
         b.append("</div>");
-        for (String u : r.feeds) {
-            boolean on = mine.contains(u);
-            String host = Wire.host(u);
-            String path = u.replaceFirst("^https?://[^/]+", "");
-            b.append("<div class=row><div class='card grow'><span class=plate>")
-                .append(safe(host.length() > 0 ? host.substring(0, 1) : "?"))
-                .append("</span><span class=two><span class=name>").append(safe(host))
-                .append("</span><span class=host>").append(safe(path)).append("</span></span></div>")
-                .append("<a class='drop").append(on ? " on" : "").append("' href='nixie:")
-                .append(on ? "feeddrop" : "feedadd").append("?u=").append(android.net.Uri.encode(u))
-                .append("&c=").append(android.net.Uri.encode(r.name)).append("&i=").append(index)
-                .append("'>").append(on ? "&#10003;" : "+").append("</a></div>");
+        String part = null;
+        for (String[] r : rows) {
+            boolean here = "1".equals(r[3]);
+            if (!r[3].equals(part)) {
+                part = r[3];
+                b.append("<h2>").append(safe(Words.s(here ? "on_phone" : "can_fetch")))
+                    .append("</h2>");
+            }
+            String inside = "<span class='plate" + (here ? "" : " pale") + "'>" + r[0]
+                + "</span><span class=two><span class=name>" + safe(r[1])
+                + "</span><span class=host>" + safe(size(Long.parseLong(r[2]))) + "</span></span>";
+            String touch = here ? (site ? "nixie:turnfrom?v=" : null)
+                : (coming == null ? "nixie:turnfetch?v=" : null);
+            b.append("<div class=row>");
+            if (touch != null) {
+                b.append("<a class='card grow' href='").append(touch).append(r[0]).append("'>")
+                    .append(inside).append("</a>");
+            } else {
+                b.append("<div class='card grow'>").append(inside).append("</div>");
+            }
+            if (here && coming == null) {
+                b.append("<a class=drop href='nixie:turndrop?v=").append(r[0])
+                    .append("'>&#215;</a>");
+            }
+            b.append("</div>");
         }
         return b.append("</body></html>").toString();
     }
@@ -2036,7 +1873,7 @@ public final class Page {
             .append("var v=document.getElementById('addr').value.trim();if(!v)return;")
             .append("if(!/^https?:/i.test(v))v='https://'+v;")
             .append("location.href='nixie:homeadd?u='+encodeURIComponent(v)\">")
-            .append(safe(Words.s("add_feed"))).append("</a>");
+            .append(safe(Words.s("add"))).append("</a>");
         if (here) {
             b.append("<a class=pill href='nixie:homehere'>").append(safe(Words.s("add_page")))
                 .append("</a>");
@@ -2134,7 +1971,7 @@ public final class Page {
      * as the thing it describes.
      */
     public static String help(String name, String version) {
-        String[] parts = {"bar", "tabs", "page", "menu", "marks", "home", "news", "files",
+        String[] parts = {"bar", "tabs", "page", "menu", "turn", "marks", "home", "files",
             "look", "weather", "bench", "lang", "carry", "log"};
         StringBuilder b = new StringBuilder();
         b.append(head(Words.s("help"), ".said2{font-size:15px;line-height:1.6;margin:0;color:"
@@ -2233,20 +2070,6 @@ public final class Page {
             .append("gap:16px;margin:0 0 22px;")
             .append("padding:20px 22px;border-radius:34px;background:")
             .append(Tone.hex(Tone.container())).append("}")
-            .append("a.wire{text-decoration:none;display:flex;align-items:center;gap:12px;")
-            .append("margin:0 0 22px;padding:16px 22px;border-radius:30px;background:")
-            .append(Tone.hex(Tone.container())).append("}")
-            .append("a.wire .two{flex:1;min-width:0}")
-            .append("a.wire .name{font-size:17px}")
-            .append(".flock{display:flex;width:26px;height:26px}")
-            .append(".flock svg{width:26px;height:26px}")
-            .append(".seed{width:22px;height:22px;margin-left:-8px;border-radius:50%;")
-            .append("display:flex;align-items:center;justify-content:center;font-size:11px;")
-            .append("border:2px solid ").append(Tone.hex(Tone.container())).append(";background:")
-            .append(Tone.hex(Tone.containerHigh())).append(";color:")
-            .append(Tone.hex(Tone.onVariant())).append("}")
-            .append(".count{margin-left:10px;font-size:30px;line-height:1;color:")
-            .append(Tone.hex(Tone.primary())).append("}")
             .append(".now{display:flex;flex-direction:column;flex:1;min-width:0}")
             .append(".clock{font-size:52px;line-height:1;letter-spacing:-2px;color:")
             .append(Tone.hex(Tone.onSurface())).append("}")

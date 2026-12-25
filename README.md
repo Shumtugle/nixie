@@ -1,13 +1,13 @@
 # Nixie
 
-A small Android browser, built with the platform and nothing else.
+A small Android browser, built on the platform's own web view.
 
 Nixie renders pages with the Android System WebView and adds its own window
 around it: one bar, one button, screens of its own for everything a browser
-keeps — tabs, bookmarks, downloads, feeds, the weather, what each site
+keeps — tabs, bookmarks, downloads, languages, the weather, what each site
 stores. There is no account, no sync service and no telemetry. Nothing
-leaves the phone except the requests the pages themselves make, and the
-weather asked for the place you chose.
+leaves the phone except the requests the pages themselves make, the weather
+asked for the place you chose, and the languages you choose to fetch.
 
 | Item | Value |
 |---|---|
@@ -15,7 +15,7 @@ weather asked for the place you chose.
 | Package | `io.github.shumtugle.nixie` |
 | Engine | Android System WebView |
 | Licence | MIT |
-| Dependencies | Android platform APIs only — no AndroidX, no Material Components, no Maven libraries |
+| Dependencies | Android platform APIs — no AndroidX, no Material Components, no Maven libraries. One bundled part: the translation engine, as WebAssembly |
 | Build | `aapt`, `javac`, `d8`, `apksigner`; one shell script |
 
 ## What it does
@@ -44,11 +44,18 @@ a folder of the browser's own. The catalogue shows what was fetched, with
 progress, retry and removal. Files with no address — `blob:` and `data:` —
 are read out of the page itself and written by the browser.
 
-**News.** Feeds the reader chooses, read on the phone, newest first, three
-days back, refreshed once in a few hours rather than endlessly. A catalogue
-of feeds by subject and place ships with the browser. Search forgives typos,
-grammatical endings, the wrong keyboard layout and Latin written for
-Cyrillic. Topics can be hidden before they are shown.
+**Translation.** A page is translated on the phone itself; nothing that is
+read leaves it. A language is fetched once, 21 to 52 MB, checked against its
+sum and kept; after that it needs no network. From Chinese, Dutch, English,
+Finnish, French, German, Italian, Japanese, Korean, Polish, Portuguese,
+Spanish, Turkish and Ukrainian into Russian, and from all but English into
+English. The page is taken apart into runs of words, not scraps between tags,
+so a sentence with a link in it is translated whole and the link stays on the
+right words. What is in sight goes first; a second press puts the page back
+exactly as it was. Until then the tab stays in translation: the next page in
+the same language, an article a site swaps in without loading a page, a list
+that grows as it is read. The engine runs in the web view, on a thread of its own, so
+it needs no particular processor.
 
 **The bench.** What a site keeps on the phone and what it asked for, with a
 two-press "forget this site"; what plays on the page and where it came from;
@@ -87,7 +94,8 @@ with `aapt`, converts with `d8` and signs with `apksigner`. The result is
 ```
 AndroidManifest.xml
 build.sh            the whole build
-assets/             search engines, feed catalogue, topic words, notices
+assets/             search engines, page scripts, the list of languages, notices
+assets/mill/        the translation engine and the thread it runs on
 res/                icons, widget layouts, colours
 src/                the application, one package
 modules/            language modules and how to write one
@@ -96,8 +104,9 @@ docs/               the project page, fed by one text file
 
 ## Licence
 
-MIT. See `LICENSE`. The feed catalogue and the topic words come from the
-public files of Kagi News, also MIT; the glyphs are Material Symbols, Apache
+MIT. See `LICENSE`. The translation engine is the Bergamot translator, MPL-2.0,
+and the languages are Mozilla's models under the same licence; what the engine
+is made of is listed in `assets/mill/NOTICE.txt`; the glyphs are Material Symbols, Apache
 2.0; the weather comes from Open-Meteo (CC BY 4.0) and the geomagnetic index
 from NOAA SWPC (public domain). The full notices are in the application under
 Inside, and in `assets/notices.txt`.

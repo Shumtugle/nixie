@@ -39,12 +39,11 @@ final class Carry {
     /** The parts: a store of settings, and the names in it that travel. Null takes all. */
     private static final String[][] PARTS = {
         {"keep", "hue", "sat", "val", "solid", "ground", "night", "zoom", "board", "calm",
-            "search", "home", "place", "lat", "lon"},
+            "search", "home", "into", "place", "lat", "lon"},
         {"words"},
         {"marks", "marks"},
         {"shelves"},
-        {"jar", "wipe", "kept", "out"},
-        {"news", "feeds", "hidden"}
+        {"jar", "wipe", "kept", "out"}
     };
 
     private static final String MARK = "a copy of this browser";
@@ -135,7 +134,6 @@ final class Carry {
         HashSet<String> only = new HashSet<String>();
         only.add("marks");
         only.add("shelves");
-        only.add("news");
         String name = "bookmarks-" + new java.text.SimpleDateFormat("yyyy-MM-dd-HHmmss",
             java.util.Locale.ROOT).format(new java.util.Date()) + ".zip";
         android.content.ContentResolver files = context.getContentResolver();
@@ -355,8 +353,7 @@ final class Carry {
             }
             edit.commit();
         }
-        if (copy.parts.containsKey("marks") || copy.parts.containsKey("shelves")
-                || copy.parts.containsKey("news")) {
+        if (copy.parts.containsKey("marks") || copy.parts.containsKey("shelves")) {
             soon(context);
         }
     }

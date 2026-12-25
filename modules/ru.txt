@@ -453,8 +453,8 @@ help_what	Как всё устроено
 # the bar
 help_bar_h	Панель
 
-# The field takes an address or words to look up. While you type, the round button sends them; otherwise it opens the menu. On a screen of ours it takes you back, and so does the system back. The small arrow beside it walks back through the page's history. A long press on the browser's icon on the home screen opens the news, the weather, the bookmarks or the tabs straight away.
-help_bar	В поле пишут адрес или слова для поиска. Пока вы пишете, круглая кнопка отправляет написанное, в остальное время открывает меню. На служебных экранах она ведёт назад, как и системное «назад». Маленькая стрелка рядом листает историю страницы. Долгое нажатие на значок браузера на домашнем экране сразу открывает новости, погоду, закладки или вкладки.
+# The field takes an address or words to look up. While you type, the round button sends them; otherwise it opens the menu. On a screen of ours it takes you back, and so does the system back. The small arrow beside it walks back through the page's history. A long press on the browser's icon on the home screen opens the weather, the bookmarks, the tabs or what was read lately straight away.
+help_bar	В поле пишут адрес или слова для поиска. Пока вы пишете, круглая кнопка отправляет написанное, в остальное время открывает меню. На служебных экранах она ведёт назад, как и системное «назад». Маленькая стрелка рядом листает историю страницы. Долгое нажатие на значок браузера на домашнем экране сразу открывает погоду, закладки, вкладки или недавнее.
 
 # tabs
 help_tabs_h	Вкладки
@@ -471,8 +471,8 @@ help_page	Потяните страницу вниз от самого верх�
 # the menu
 help_menu_h	Меню
 
-# New tab and private tab, add or remove a bookmark, read aloud with its own speed, find on page, the desktop version of the page, share, put the site on the home screen — its own mark, opening straight into a tab — print — keeping the page as a document is one of the printers — translate the page, when a translator is installed, and settings.
-help_menu	Новая вкладка и приватная вкладка, добавить или убрать закладку, чтение вслух со своей скоростью, поиск по странице, версия для компьютера, «поделиться», «на домашний экран» — знак сайта, открывающий его сразу во вкладке, — печать (сохранение документом это один из принтеров), перевод страницы, когда переводчик установлен, и настройки.
+# New tab and private tab, add or remove a bookmark, read aloud with its own speed, find on page, the desktop version of the page, share, put the site on the home screen — its own mark, opening straight into a tab — print — keeping the page as a document is one of the printers — translate the page, and settings.
+help_menu	Новая вкладка и приватная вкладка, добавить или убрать закладку, чтение вслух со своей скоростью, поиск по странице, версия для компьютера, «поделиться», «на домашний экран» — знак сайта, открывающий его сразу во вкладке, — печать (сохранение документом это один из принтеров), перевод страницы и настройки.
 
 # bookmarks and shelves
 help_marks_h	Закладки и полки
@@ -495,8 +495,8 @@ help_weather	Карточка вверху настроек открывает �
 # the bench
 help_bench_h	Верстак
 
-# This site shows what the site keeps on the phone and what it asked for, and forgets it with two presses. Media lists what plays on the page and hands it to a player. Calm pages stop video that starts by itself and pin bars that follow you back into the page. Cookies gives each site a state of its own — kept whatever happens, forgotten when the browser closes, or never taken at all — and can wipe every other site's cookies at closing; cookies meant for other sites are refused there by default, which is what stops one shelf you looked at from following you across the web. The same page opens the jar of the site in front: every cookie it can be sent, by name, value and domain, to search, copy whole or take out one by one. Translation says whether a translator is installed and can prove the taking apart of a page without one. All of it is off until you switch it on, and one press at the foot of the bench puts all of it back as it was.
-help_bench	«Этот сайт» показывает, что сайт хранит на телефоне и что запрашивал, и забывает его двумя нажатиями. «Медиа» перечисляет, что на странице играет, и отдаёт это проигрывателю. «Спокойные страницы» останавливают видео, которое запустилось само, и возвращают на место панели, которые ездят за вами. «Куки» дают каждому сайту своё состояние — хранить при любом стирании, забывать при закрытии браузера или не пускать вовсе — и умеют стирать куки всех остальных сайтов при закрытии; куки для чужих сайтов там по умолчанию не пускаются, и именно это не даёт одной полке, на которую вы взглянули, ходить за вами по всему вебу. На той же странице открывается банка сайта, который перед вами: все куки, которые ему могут быть отправлены, — имя, значение и домен, — с поиском, копированием целиком и удалением по одной. «Перевод» говорит, установлен ли переводчик, и умеет показать разбор страницы без него. Всё это выключено, пока вы не включите, а одно нажатие внизу верстака возвращает всё как было.
+# This site shows what the site keeps on the phone and what it asked for, and forgets it with two presses. Media lists what plays on the page and hands it to a player. Calm pages stop video that starts by itself and pin bars that follow you back into the page. Cookies gives each site a state of its own — kept whatever happens, forgotten when the browser closes, or never taken at all — and can wipe every other site's cookies at closing; cookies meant for other sites are refused there by default, which is what stops one shelf you looked at from following you across the web. The same page opens the jar of the site in front: every cookie it can be sent, by name, value and domain, to search, copy whole or take out one by one. All of it is off until you switch it on, and one press at the foot of the bench puts all of it back as it was.
+help_bench	«Этот сайт» показывает, что сайт хранит на телефоне и что запрашивал, и забывает его двумя нажатиями. «Медиа» перечисляет, что на странице играет, и отдаёт это проигрывателю. «Спокойные страницы» останавливают видео, которое запустилось само, и возвращают на место панели, которые ездят за вами. «Куки» дают каждому сайту своё состояние — хранить при любом стирании, забывать при закрытии браузера или не пускать вовсе — и умеют стирать куки всех остальных сайтов при закрытии; куки для чужих сайтов там по умолчанию не пускаются, и именно это не даёт одной полке, на которую вы взглянули, ходить за вами по всему вебу. На той же странице открывается банка сайта, который перед вами: все куки, которые ему могут быть отправлены, — имя, значение и домен, — с поиском, копированием целиком и удалением по одной. Всё это выключено, пока вы не включите, а одно нажатие внизу верстака возвращает всё как было.
 
 # language
 help_lang_h	Язык
@@ -627,6 +627,9 @@ page_address	Адрес страницы
 # add this page
 add_page	Добавить эту страницу
 
+# add
+add	Добавить
+
 # first
 first_page	Первая
 
@@ -666,20 +669,53 @@ translate_page	Перевести страницу
 # the page in its own words
 own_words	Вернуть как было
 
-# the translator did not answer
-no_translator	Переводчик не ответил
-
 # translation
 translation	Перевод
 
-# a translator is installed; the page menu can hand it the words of a page
-translator_here	Переводчик установлен; меню страницы может отдать ему слова страницы
+# made on the phone itself; a language is fetched once
+turn_what	Прямо на телефоне; язык скачивается один раз
 
-# no translator is installed, and the browser does not translate by itself
-translator_none	Переводчика нет, а сам браузер не переводит
+# translate into
+turn_into	Переводить на
 
-# proving mode marks every line instead of translating it, to see how a page comes apart and goes back together
-proving_what	Проверочный режим помечает каждую строку вместо перевода — видно, как страница разбирается и собирается обратно
+# on the phone
+on_phone	На телефоне
+
+# can be fetched
+can_fetch	Можно скачать
+
+# fetch
+fetch	Скачать
+
+# this page
+this_page	Эта страница
+
+# the language did not arrive whole; try again
+fetch_failed	Язык не скачался целиком, попробуйте ещё раз
+
+# not enough room on the phone
+no_room	На телефоне не хватает места
+
+# the language of this page could not be told; choose it below
+no_tongue	Не удалось узнать язык страницы, выберите его ниже
+
+# there is no translation from the language of this page yet
+no_way	С языка этой страницы перевода пока нет
+
+# the page is in that language already
+same_tongue	Страница уже на этом языке
+
+# the translation did not work out
+turn_failed	Перевести не получилось
+
+# the web engine of this phone is too old for translating; update it and try again
+turn_old	Веб-движок телефона слишком старый для перевода: обновите его и попробуйте снова
+
+# translation
+help_turn_h	Перевод
+
+# Translate the page, in the menu, turns the page in front into your language, the words in sight first; the same place in the menu gives the page its own words back. Until then the tab stays in translation: the next page in the same language is translated by itself, and so is whatever the page adds as you read; a page in another language is left alone. It is done on the phone itself: nothing you read is sent anywhere. The first time, a language is fetched, some tens of megabytes, once; after that it works without the network. Whatever goes into Russian goes through English, so the first language brings two pieces and every next one brings one. The browser works out the language of a page by itself; if it is wrong, open Translation in the settings and touch the right one. There too: which language to translate into, and which languages are on the phone.
+help_turn	Пункт «Перевести страницу» в меню переводит страницу, которая перед вами, начиная с того, что видно; тот же пункт возвращает её собственные слова. До тех пор вкладка остаётся в переводе: следующая страница на том же языке переводится сама, как и всё, что страница добавляет по ходу чтения; страница на другом языке остаётся как есть. Всё делается на самом телефоне: прочитанное никуда не отправляется. В первый раз язык скачивается — несколько десятков мегабайт, один раз, — а потом работает без сети. На русский перевод идёт через английский, поэтому с первым языком приходят две части, а с каждым следующим одна. Язык страницы браузер узнаёт сам; если ошибся, откройте «Перевод» в настройках и нажмите на нужный. Там же — на какой язык переводить и какие языки лежат на телефоне.
 
 # remove bookmark
 remove_bookmark	Убрать закладку
@@ -719,99 +755,6 @@ tabs	Вкладки
 
 # empty ones
 unfilled	Незаполненные
-
-# news
-news	Новости
-
-# your own feeds, read on the phone
-news_what	Ваши ленты, прочитанные на телефоне
-
-# feeds
-feeds	Ленты
-
-# feeds:
-feeds_n	Лент:
-
-# my feeds
-my_feeds	Мои ленты
-
-# catalogue
-catalogue	Каталог
-
-# add
-add_feed	Добавить
-
-# address of a site or a feed
-feed_address	Адрес сайта или ленты
-
-# this site's feed
-site_feed	Лента этого сайта
-
-# no feed was found there
-no_feed	Ленты там не нашлось
-
-# add all
-add_all	Добавить все
-
-# remove all
-drop_all	Убрать все
-
-# read again
-refresh	Обновить
-
-# read at
-updated	Обновлено
-
-# no feeds yet: choose some in the catalogue, or add any site by its address
-no_feeds	Лент пока нет: выберите в каталоге или добавьте любой сайт по адресу
-
-# nothing in the last three days
-no_news	За последние три дня ничего
-
-# search the news
-search_news	Искать в новостях
-
-# hide topics
-hide_topics	Скрыть темы
-
-# politics
-topic_politics	Политика
-
-# conflicts
-topic_conflicts	Конфликты
-
-# health
-topic_health	Здоровье
-
-# violence
-topic_violence	Насилие
-
-# gossip
-topic_tabloid	Жёлтая пресса
-
-# crypto
-topic_crypto	Криптовалюты
-
-# celebrities
-topic_celebrities	Знаменитости
-
-# sports
-topic_sports	Спорт
-
-# artificial intelligence
-topic_ai	Искусственный интеллект
-
-# climate
-topic_climate	Климат
-
-# sexual misconduct
-topic_misconduct	Домогательства
-
-# news
-help_news_h	Новости
-
-# News, in the settings and on the icon, reads the feeds you chose, on the phone, newest first and three days back; a tap opens the article in the tab. Choose feeds from the catalogue by subject or place, or add any site by its address or the site in front. The search forgives typos, grammatical endings, the wrong keyboard layout and Latin for Cyrillic. Topics you hide are taken out before you see them. Your feeds are kept and copied like the bookmarks.
-help_news	Раздел «Новости» — в настройках и на значке — читает выбранные вами ленты прямо на телефоне, от новых к старым и за три дня; нажатие открывает статью во вкладке. Ленты выбираются в каталоге по темам и местам, любой сайт добавляется по адресу, а открытый — одним нажатием. Поиск прощает опечатки, падежные окончания, не ту раскладку и латиницу вместо кириллицы. Скрытые темы убираются ещё до показа. Ленты хранятся и сохраняются вместе с закладками.
 
 # the whole screen
 full_screen	Полный экран
@@ -914,3 +857,4 @@ december	декабря
 
 # {w}, {d} {m}
 date_form	{w}, {d} {m}
+

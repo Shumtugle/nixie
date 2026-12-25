@@ -223,17 +223,14 @@ public final class Keep {
             .putString("lon", lon).apply();
     }
 
-    /**
-     * Whether translation answers itself for now: every line marked instead
-     * of turned, so the taking apart and putting back of a page can be tried
-     * before a translator exists.
-     */
-    public static boolean proving(Context context) {
-        return store(context).getBoolean("proving", false);
+    /** The language pages are translated into: the one chosen, or the likeliest until then. */
+    public static String into(Context context) {
+        String kept = store(context).getString("into", "");
+        return Stock.targets().contains(kept) ? kept : Stock.wanted(Words.name());
     }
 
-    public static void saveProving(Context context, boolean on) {
-        store(context).edit().putBoolean("proving", on).apply();
+    public static void saveInto(Context context, String code) {
+        store(context).edit().putString("into", code).apply();
     }
 
     /**

@@ -9,7 +9,7 @@ import android.graphics.drawable.Icon;
 import java.util.ArrayList;
 
 /**
- * The places a long press on the browser's icon offers: the news, the
+ * The places a long press on the browser's icon offers: the
  * weather, bookmarks, tabs and what was read lately. Their names come from the
  * language in use, so they are written by the browser itself, and written
  * again only when those names change.
@@ -19,7 +19,6 @@ final class Cuts {
     static final String MARKS = "io.github.shumtugle.nixie.MARKS";
     static final String TABS = "io.github.shumtugle.nixie.TABS";
     static final String TRAIL = "io.github.shumtugle.nixie.TRAIL";
-    static final String NEWS = "io.github.shumtugle.nixie.NEWS";
 
     private Cuts() {
     }
@@ -30,15 +29,15 @@ final class Cuts {
             return;
         }
         String[][] plan = {
-            {"news", NEWS, Words.s("news")},
             {"sky", Board.SKY, Words.s("weather")},
             {"marks", MARKS, Words.s("bookmarks")},
-            {"tabs", TABS, Words.s("tabs")}
+            {"tabs", TABS, Words.s("tabs")},
+            {"trail", TRAIL, Words.s("recent")}
         };
         /* Four: launchers show four, and a fifth would only be the one that
-           never appears. What was read lately keeps its door in the settings. */
-        int[] icons = {R.drawable.short_news, R.drawable.short_sky, R.drawable.short_marks,
-            R.drawable.short_tabs};
+           never appears. */
+        int[] icons = {R.drawable.short_sky, R.drawable.short_marks, R.drawable.short_tabs,
+            R.drawable.short_trail};
         StringBuilder names = new StringBuilder();
         for (int i = 0; i < plan.length; i++) {
             names.append(plan[i][2]).append('\n');

@@ -4,8 +4,8 @@
 # release; nothing else needs changing.
 
 NAME: Nixie
-TAGLINE: A small Android browser, built with the platform and nothing else
-VERSION: 0.79.2
+TAGLINE: A small Android browser that translates pages on the phone itself
+VERSION: 0.80.1
 APK: https://github.com/Shumtugle/nixie/releases/latest
 SOURCE: https://github.com/Shumtugle/nixie
 LICENCE: MIT
@@ -16,7 +16,15 @@ browser keeps. No account, no sync service, no telemetry. Nothing leaves the
 phone except what the pages ask for themselves.
 
 Android 8 and later. Built with the Android tools alone — no Gradle, no
-AndroidX, no libraries from anywhere.
+AndroidX; the one part not our own is the translation engine.
+===
+NEWS: 0.80
+DATE: 25 Dec 2026
+---
+Pages are translated on the phone itself, from fourteen languages. A language
+is fetched once and then needs no network, and nothing you read is sent
+anywhere. The news section is gone: reading feeds is another application's
+work. Sites can no longer give the browser orders through its own addresses.
 ===
 NEWS: 0.79
 DATE: 24 Sep 2026
@@ -94,13 +102,15 @@ PDFs are laid out page under page, drawn as you reach them. Markdown is
 rendered, not stripped. Plain text, docx and odt are shown in the browser's
 own typography. Files handed over by other applications open the same way.
 ===
-PART: News
+PART: Translation
 ---
-Feeds you choose, read on the phone, newest first and three days back — once
-in a few hours, not endlessly. A catalogue of feeds by subject and place is
-included. The search forgives typos, grammatical endings, the wrong keyboard
-layout and Latin written for Cyrillic. Topics you hide are taken out before
-you see them.
+Made on the phone itself: nothing you read leaves it. From Chinese, Dutch,
+English, Finnish, French, German, Italian, Japanese, Korean, Polish,
+Portuguese, Spanish, Turkish and Ukrainian into Russian, and into English. A
+language is fetched once, 21 to 52 MB, and then works without the network.
+Sentences are translated whole, links and bold words keep their places, what
+is in sight goes first, and a second press gives the page its own words back.
+Until then the tab stays in translation, page after page.
 ===
 PART: Day and night
 ---
@@ -139,12 +149,3 @@ FILE:
 ---
 Built in. Nothing to load: the browser speaks English until a module says
 otherwise.
-===
-PART: Translation
----
-The browser does not translate and does not carry an engine for it. It hands
-the lines of a page to a translator installed beside it and puts the answers
-back into the same places, leaving the markup alone; a second press returns
-the page to its own words. Only the lines and two language names ever leave
-the browser. Where no translator is installed, nothing is shown and nothing
-points at a shop.

@@ -1,238 +1,249 @@
 package io.github.shumtugle.nixie;
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Bundle;
+import android.net.Uri;
 import android.os.Handler;
-import android.os.IBinder;
 import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
-import java.util.ArrayList;
+import org.json.JSONArray;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.util.HashMap;
 import java.util.List;
 
 /**
- * Translation, asked of someone else.
+ * Translation, made on the phone.
  *
- * The browser does not translate. It hands lines of text to an application
- * that does, and puts the answers back where the lines came from. That
- * application keeps the engine, the models and the megabytes; the browser
- * keeps its size and learns nothing about any of it.
+ * The engine runs where pages run: in a view of its own that is never shown,
+ * on a thread of its own, so it needs no particular processor and no page
+ * waits for it. That view reads the application's files through the one
+ * door below and is refused everything else: nothing it is given can leave
+ * the phone.
  *
- * The two talk over a bound service and plain messages — no library on
- * either side. What goes out is a list of lines with their numbers and the
- * language wanted; what comes back is the same numbers with the lines
- * translated. Nothing else is said: not the address, not the title, not
- * which tab it came from.
- *
- * Until such an application exists, a proving mode answers instead, marking
- * every line rather than translating it, so the harder half — taking a live
- * page apart and putting it back together — can be tried on its own.
+ * It is made when a page is first translated and let go a little after the
+ * last one, for it holds a good deal of memory while it lives.
  */
 final class Tongue {
 
-    /** The application asked for translation, and the errand it answers to. */
-    static final String WHO = "io.github.shumtugle.tolk";
-    static final String ERRAND = "io.github.shumtugle.tolk.TRANSLATE";
-
-    /** What travels in a message. */
-    static final int ASK = 1;
-    static final int ANSWER = 2;
-    static final String FROM = "from";
-    static final String INTO = "into";
-    static final String MARKS = "marks";
-    static final String LINES = "lines";
-    static final String TROUBLE = "trouble";
-
-    /** A binder transaction is about a megabyte; lines go in smaller armfuls. */
-    private static final int ARMFUL = 48 * 1024;
-    private static final long PATIENCE = 30000L;
-
     interface Done {
-        /** Translated lines in the order they were given, or null when nothing came. */
-        void back(String[] lines);
+        /** Translated lines in the order they were given, or null and the word for what went wrong. */
+        void back(String[] lines, String trouble);
     }
+
+    private static final String HALL = "https://nixie.invalid/";
+    /** One armful may take this long; the first also waits for the engine and its models. */
+    private static final long PATIENCE = 60000L;
+    private static final long FIRST = 120000L;
+    private static final long REST = 120000L;
+
+    private static final Handler CLOCK = new Handler(Looper.getMainLooper());
+    private static final HashMap<Integer, Done> WAITING = new HashMap<Integer, Done>();
+    private static WebView hall;
+    private static boolean standing;
+    private static boolean warm;
+    private static String held;
+    private static int jobs;
 
     private Tongue() {
     }
 
-    /** Whether a translator is installed and answering. */
-    static boolean about(Context context) {
-        Intent errand = new Intent(ERRAND).setPackage(WHO);
-        return !context.getPackageManager().queryIntentServices(errand, 0).isEmpty();
-    }
-
-    /**
-     * Hands the lines over, armful by armful, and calls back once with all
-     * of them. In proving mode, or when nothing answers, the lines come back
-     * marked instead of translated.
-     */
-    static void turn(final Context context, final List<String> lines, final String into,
-                     final boolean proving, final Done done) {
-        if (lines.isEmpty()) {
-            done.back(new String[0]);
-            return;
-        }
-        if (proving || !about(context)) {
-            String[] out = new String[lines.size()];
-            for (int i = 0; i < out.length; i++) {
-                out[i] = "\u00BB " + lines.get(i);
+    /** On the main thread: lines through one or two pairs, answered on the main thread, once. */
+    static void turn(Context context, List<String> way, JSONArray lines, Done done) {
+        CLOCK.removeCallbacks(leave);
+        final int job = ++jobs;
+        WAITING.put(job, done);
+        String call;
+        try {
+            JSONArray pieces = new JSONArray();
+            for (String pair : way) {
+                pieces.put(Stock.piece(context, pair));
             }
-            Trace.note("translation proved, not done, " + out.length + " lines");
-            done.back(out);
+            call = "turn(" + job + "," + pieces + "," + lines + ")";
+        } catch (Exception broken) {
+            Trace.note("translation not asked, " + broken.getMessage());
+            answer(job, null, "turn_failed");
             return;
         }
-        new Errand(context, lines, into, done).start();
+        if (hall == null) {
+            build(context.getApplicationContext());
+        }
+        if (standing) {
+            hall.evaluateJavascript(call, null);
+        } else {
+            held = held == null ? call : held + ";" + call;
+        }
+        CLOCK.postDelayed(new Runnable() {
+            public void run() {
+                if (WAITING.containsKey(job)) {
+                    Trace.note("the translator did not answer in time");
+                    answer(job, null, "turn_failed");
+                    drop();
+                }
+            }
+        }, warm ? PATIENCE : FIRST);
     }
 
-    /** One conversation with the translator, from binding to the last armful. */
-    private static final class Errand {
-        private final Context context;
-        private final List<String> lines;
-        private final String into;
-        private final Done done;
-        private final String[] out;
-        private final Handler clock = new Handler(Looper.getMainLooper());
-        private Messenger theirs;
-        private Messenger ours;
-        private ServiceConnection line;
-        private int at;
-        private boolean over;
+    private static void rest() {
+        CLOCK.removeCallbacks(leave);
+        CLOCK.postDelayed(leave, REST);
+    }
 
-        Errand(Context context, List<String> lines, String into, Done done) {
-            this.context = context.getApplicationContext();
-            this.lines = lines;
-            this.into = into;
-            this.done = done;
-            this.out = new String[lines.size()];
+    private static final Runnable leave = new Runnable() {
+        public void run() {
+            if (WAITING.isEmpty()) {
+                drop();
+            }
+        }
+    };
+
+    static void drop() {
+        CLOCK.removeCallbacks(leave);
+        if (hall != null) {
+            hall.destroy();
+            Trace.note("the translator rests");
+        }
+        hall = null;
+        standing = false;
+        warm = false;
+        held = null;
+    }
+
+    private static void answer(int job, String[] lines, String trouble) {
+        Done done = WAITING.remove(job);
+        if (WAITING.isEmpty()) {
+            rest();
+        }
+        if (done != null) {
+            done.back(lines, trouble);
+        }
+    }
+
+    private static void build(final Context app) {
+        final long began = System.currentTimeMillis();
+        hall = new WebView(app);
+        hall.getSettings().setJavaScriptEnabled(true);
+        hall.addJavascriptInterface(new Bridge(began), "bridge");
+        hall.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view,
+                    WebResourceRequest request) {
+                return door(app, request.getUrl());
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (view != hall || standing) {
+                    return;
+                }
+                standing = true;
+                if (held != null) {
+                    view.evaluateJavascript(held, null);
+                    held = null;
+                }
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                if (view == hall) {
+                    fell();
+                }
+                return true;
+            }
+        });
+        hall.loadUrl(HALL);
+    }
+
+    /** The engine's process went, most likely for want of memory. */
+    static void fell() {
+        Trace.note("the translator fell");
+        drop();
+        for (Integer job : WAITING.keySet().toArray(new Integer[0])) {
+            answer(job, null, "turn_failed");
+        }
+    }
+
+    /** The application's own files and nothing else; whatever else is asked for is not there. */
+    private static WebResourceResponse door(Context app, Uri where) {
+        try {
+            if ("nixie.invalid".equals(where.getHost())) {
+                List<String> path = where.getPathSegments();
+                if (path.isEmpty()) {
+                    return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(
+                        "<!doctype html><script src=/mill/hall.js></script>".getBytes("UTF-8")));
+                }
+                InputStream in = null;
+                if (path.size() == 2 && "mill".equals(path.get(0))
+                        && path.get(1).matches("[a-z]+\\.(js|wasm)")) {
+                    in = app.getAssets().open("mill/" + path.get(1));
+                } else if (path.size() == 3 && "language".equals(path.get(0))) {
+                    File f = Stock.file(app, path.get(1), path.get(2));
+                    in = f == null ? null : new FileInputStream(f);
+                }
+                if (in != null) {
+                    boolean script = where.getPath().endsWith(".js");
+                    return new WebResourceResponse(
+                        script ? "text/javascript" : "application/octet-stream",
+                        script ? "UTF-8" : null, in);
+                }
+            }
+        } catch (Exception broken) {
+            Trace.note("the translator found no file " + broken.getClass().getSimpleName());
+        }
+        return new WebResourceResponse("text/plain", "UTF-8", 404, "Not here",
+            new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+    }
+
+    /** What the hidden page may say: answers, and nothing else. */
+    private static final class Bridge {
+        private final long began;
+
+        Bridge(long began) {
+            this.began = began;
         }
 
-        void start() {
-            ours = new Messenger(new Handler(Looper.getMainLooper()) {
-                @Override
-                public void handleMessage(Message answer) {
-                    heard(answer);
+        @JavascriptInterface
+        public void said(final int job, String text) {
+            String[] lines = null;
+            try {
+                JSONArray all = new JSONArray(text);
+                lines = new String[all.length()];
+                for (int i = 0; i < lines.length; i++) {
+                    lines[i] = all.optString(i, "");
+                }
+            } catch (Exception broken) {
+                Trace.note("the translator's answer is unreadable");
+            }
+            final String[] got = lines;
+            CLOCK.post(new Runnable() {
+                public void run() {
+                    if (!warm) {
+                        warm = true;
+                        Trace.note("the translator woke in "
+                            + (System.currentTimeMillis() - began) + " ms");
+                    }
+                    answer(job, got, got == null ? "turn_failed" : null);
                 }
             });
-            line = new ServiceConnection() {
-                public void onServiceConnected(ComponentName who, IBinder binder) {
-                    theirs = new Messenger(binder);
-                    send();
-                }
+        }
 
-                public void onServiceDisconnected(ComponentName who) {
-                    end(false);
-                }
-            };
-            clock.postDelayed(new Runnable() {
+        @JavascriptInterface
+        public void failed(final int job, final String why) {
+            CLOCK.post(new Runnable() {
                 public void run() {
-                    if (!over) {
-                        Trace.note("the translator did not answer in time");
-                        end(false);
-                    }
+                    Trace.note("translation failed, " + why);
+                    answer(job, null, why.startsWith("old") ? "turn_old" : "turn_failed");
+                    fell();
                 }
-            }, PATIENCE);
-            try {
-                Intent errand = new Intent(ERRAND).setPackage(WHO);
-                if (!context.bindService(errand, line, Context.BIND_AUTO_CREATE)) {
-                    end(false);
-                }
-            } catch (RuntimeException broken) {
-                Trace.note("the translator refused the errand");
-                end(false);
-            }
-        }
-
-        private void send() {
-            if (over) {
-                return;
-            }
-            ArrayList<String> armful = new ArrayList<String>();
-            ArrayList<Integer> marks = new ArrayList<Integer>();
-            int weight = 0;
-            while (at < lines.size()) {
-                String one = lines.get(at);
-                if (!armful.isEmpty() && weight + one.length() * 2 > ARMFUL) {
-                    break;
-                }
-                marks.add(at);
-                armful.add(one);
-                weight += one.length() * 2;
-                at++;
-            }
-            if (armful.isEmpty()) {
-                end(true);
-                return;
-            }
-            int[] numbers = new int[marks.size()];
-            for (int i = 0; i < numbers.length; i++) {
-                numbers[i] = marks.get(i);
-            }
-            Bundle said = new Bundle();
-            said.putString(FROM, "");
-            said.putString(INTO, into);
-            said.putIntArray(MARKS, numbers);
-            said.putStringArray(LINES, armful.toArray(new String[0]));
-            Message ask = Message.obtain(null, ASK);
-            ask.setData(said);
-            ask.replyTo = ours;
-            try {
-                theirs.send(ask);
-            } catch (RemoteException broken) {
-                Trace.note("the errand was lost on the way");
-                end(false);
-            }
-        }
-
-        private void heard(Message answer) {
-            if (over || answer.what != ANSWER || answer.getData() == null) {
-                return;
-            }
-            Bundle said = answer.getData();
-            if (said.getString(TROUBLE) != null) {
-                Trace.note("the translator is unable: " + said.getString(TROUBLE));
-                end(false);
-                return;
-            }
-            int[] marks = said.getIntArray(MARKS);
-            String[] got = said.getStringArray(LINES);
-            if (marks != null && got != null) {
-                for (int i = 0; i < marks.length && i < got.length; i++) {
-                    if (marks[i] >= 0 && marks[i] < out.length) {
-                        out[marks[i]] = got[i];
-                    }
-                }
-            }
-            send();
-        }
-
-        private void end(boolean well) {
-            if (over) {
-                return;
-            }
-            over = true;
-            try {
-                if (line != null) {
-                    context.unbindService(line);
-                }
-            } catch (RuntimeException ignored) {
-                // never bound, or already gone
-            }
-            if (!well) {
-                done.back(null);
-                return;
-            }
-            for (int i = 0; i < out.length; i++) {
-                if (out[i] == null) {
-                    out[i] = lines.get(i);
-                }
-            }
-            Trace.note("translated lines " + out.length);
-            done.back(out);
+            });
         }
     }
 }

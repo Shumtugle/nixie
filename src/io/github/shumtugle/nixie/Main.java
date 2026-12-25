@@ -61,6 +61,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * One field and one button.
@@ -244,9 +245,6 @@ public final class Main extends Activity {
         } else if (Cuts.TRAIL.equals(action)) {
             calm();
             trailPage();
-        } else if (Cuts.NEWS.equals(action)) {
-            calm();
-            newsPage();
         } else {
             return false;
         }
@@ -1217,8 +1215,16 @@ public final class Main extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        awake = true;
+        rouse();
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        awake = false;
         keepTabs();
         Jar.keepHeard(this);
     }
@@ -1226,7 +1232,10 @@ public final class Main extends Activity {
     private void remake() {
         ArrayList<String> where = new ArrayList<String>();
         ArrayList<android.os.Bundle> states = new ArrayList<android.os.Bundle>();
+        ArrayList<String> tongues = new ArrayList<String>();
+        stopTurning(null);
         for (int i = 0; i < tabs.size(); i++) {
+            tongues.add(readIn.remove(tabs.get(i)));
             String url = tabs.get(i).getUrl();
             where.add(url == null ? home : url);
             android.os.Bundle state = new android.os.Bundle();
@@ -1246,6 +1255,9 @@ public final class Main extends Activity {
             WebView view = make();
             tabs.add(view);
             live = tabs.size() - 1;
+            if (tongues.get(i) != null) {
+                readIn.put(view, tongues.get(i));
+            }
             /* A tab made again keeps its history, not only its address. */
             if (states.get(i) == null || view.restoreState(states.get(i)) == null) {
                 go(where.get(i));
@@ -1363,6 +1375,8 @@ public final class Main extends Activity {
         }
         ask.answer(false);
         WebView view = tabs.remove(index);
+        stopTurning(view);
+        readIn.remove(view);
         unveil(view);
         Reel.forget(view);
         pages.removeView(view);
@@ -1383,6 +1397,7 @@ public final class Main extends Activity {
             tabs.get(i).setVisibility(i == live ? View.VISIBLE : View.GONE);
         }
         paint();
+        rouse();
     }
 
     private String hostOf(WebView view) {
@@ -1660,16 +1675,15 @@ public final class Main extends Activity {
                     share();
                 }
             }, null));
-        if (Tongue.about(this) || Keep.proving(this)) {
-            made.add(pill(Words.s(turned.contains(web()) ? "own_words" : "translate_page"),
-                null, Tone.onSurface(), true,
-                new View.OnClickListener() {
-                    public void onClick(View v) {
-                        calm();
-                        turnPage();
-                    }
-                }, null));
-        }
+        made.add(pill(Words.s(turnings.containsKey(web()) ? "own_words" : "translate_page"),
+            null, Tone.onSurface(), true,
+            new View.OnClickListener() {
+                public void onClick(View v) {
+                    calm();
+                    shut();
+                    turnPage(null);
+                }
+            }, null));
         made.add(pill(Words.s("to_home"), null, Tone.onSurface(), true,
             new View.OnClickListener() {
                 public void onClick(View v) {
@@ -1848,6 +1862,10 @@ public final class Main extends Activity {
     private void behind(String url) {
         WebView view = make();
         view.setVisibility(View.GONE);
+        /* A link out of a translated page is read in translation too. */
+        if (readIn.containsKey(web())) {
+            readIn.put(view, readIn.get(web()));
+        }
         tabs.add(view);
         view.loadUrl(url);
         Trace.note("tab behind, tabs " + tabs.size());
@@ -2110,6 +2128,13 @@ public final class Main extends Activity {
         settings.setDomStorageEnabled(false);
         panel.setBackgroundColor(Tone.surface());
         panel.setWebViewClient(new WebViewClient() {
+        @Override
+        public boolean onRenderProcessGone(WebView view,
+                android.webkit.RenderProcessGoneDetail detail) {
+            fallen();
+            return true;
+        }
+
             @Override
             public void onPageFinished(WebView view, String url) {
                 final int back = kept;
@@ -2245,12 +2270,8 @@ public final class Main extends Activity {
             carryPage();
         } else if ("homes".equals(key)) {
             homesPage();
-        } else if ("news".equals(key)) {
-            newsPage();
-        } else if ("feeds".equals(key)) {
-            feedsPage();
-        } else if ("rubric".equals(key)) {
-            rubricPage(rubricAt);
+        } else if ("turn".equals(key)) {
+            turnScreen("");
         } else if ("leaf".equals(key) && leafAt != null) {
             readLeaf(leafAt, leafName, leafKey);
         } else if ("text".equals(key) && textAt != null) {
@@ -2347,15 +2368,8 @@ public final class Main extends Activity {
         if ("homes".equals(key)) {
             return Words.s("home_pages");
         }
-        if ("news".equals(key)) {
-            return Words.s("news");
-        }
-        if ("feeds".equals(key)) {
-            return Words.s("feeds");
-        }
-        if ("rubric".equals(key)) {
-            return rubricAt >= 0 && rubricAt < rubrics().size()
-                ? rubrics().get(rubricAt).name : Words.s("catalogue");
+        if ("turn".equals(key)) {
+            return Words.s("translation");
         }
         if ("leaf".equals(key)) {
             return leafName;
@@ -2397,19 +2411,10 @@ public final class Main extends Activity {
         String homeLine = pages.isEmpty() ? Words.s("home_what")
             : (pages.size() > 1 ? pages.size() + " \u00B7 " + shortOf(pages.get(0))
                 : shortOf(pages.get(0)));
-        ArrayList<String> from = new ArrayList<String>();
-        for (Wire.Item it : Wire.kept(this)) {
-            if (!from.contains(it.source)) {
-                from.add(it.source);
-            }
-            if (from.size() >= 5) {
-                break;
-            }
-        }
         show(Page.settings(named(), homeLine, Marks.marks(this).size(), seen().size(),
             Pile.list(this).size(),
             Sky.clock(), Sky.today(), Sky.charge(this), Sky.degrees(), Sky.sky(),
-            Trace.size(), Wire.fresh(this), Wire.feeds(this).size(), Wire.keptAt(this), from),
+            Trace.size(), Words.s("turn_what")),
             "nixie://settings/");
         /* The sky is asked for, but the page is not drawn again when the
            answer lands: a list that jumps back to the top under the thumb is
@@ -3652,163 +3657,7 @@ public final class Main extends Activity {
 
     private void benchPage() {
         int marked = Jar.kept(this).size() + Jar.session(this).size() + Jar.out(this).size();
-        show(Page.bench(hostOf(web()), calm, Jar.wipeOnExit(this), marked,
-            Tongue.about(this), Keep.proving(this)), "nixie://bench/");
-    }
-
-    /** The catalogue and the topics, read from the package once. */
-    private ArrayList<Wire.Rubric> rubrics;
-    private java.util.LinkedHashMap<String, ArrayList<String>> topicWords;
-    private boolean reading;
-
-    private ArrayList<Wire.Rubric> rubrics() {
-        if (rubrics == null) {
-            rubrics = Wire.catalogue(asset("feeds.json"), java.util.Locale.getDefault().getLanguage());
-        }
-        return rubrics;
-    }
-
-    private java.util.LinkedHashMap<String, ArrayList<String>> topics() {
-        if (topicWords == null) {
-            topicWords = new java.util.LinkedHashMap<String, ArrayList<String>>();
-            try {
-                org.json.JSONArray all = new org.json.JSONObject(asset("topics.json"))
-                    .getJSONArray("t");
-                for (int i = 0; i < all.length(); i++) {
-                    org.json.JSONObject t = all.getJSONObject(i);
-                    ArrayList<String> words = new ArrayList<String>();
-                    org.json.JSONArray k = t.getJSONArray("k");
-                    for (int j = 0; j < k.length(); j++) {
-                        words.add(k.getString(j));
-                    }
-                    topicWords.put(t.getString("id"), words);
-                }
-            } catch (Exception broken) {
-                Trace.note("topics unreadable " + broken.getClass().getSimpleName());
-            }
-        }
-        return topicWords;
-    }
-
-    /**
-     * The news as last read, with hidden topics taken out. Read again when
-     * the last reading is more than a few hours old; the page shows what
-     * there is meanwhile and is drawn again when the new reading is in.
-     */
-    private void newsPage() {
-        int count = Wire.feeds(this).size();
-        long at = Wire.keptAt(this);
-        if (count > 0 && !reading && System.currentTimeMillis() - at > 3L * 60L * 60L * 1000L) {
-            readNews();
-        }
-        java.util.HashSet<String> hidden = Wire.hidden(this);
-        ArrayList<String> away = new ArrayList<String>();
-        for (String id : hidden) {
-            ArrayList<String> words = topics().get(id);
-            if (words != null) {
-                away.addAll(words);
-            }
-        }
-        ArrayList<Wire.Item> shown = new ArrayList<Wire.Item>();
-        for (Wire.Item it : Wire.kept(this)) {
-            if (away.isEmpty() || !Match.any(it.title + " " + it.gist, away)) {
-                shown.add(it);
-            }
-        }
-        String[] ids = topics().keySet().toArray(new String[0]);
-        show(Page.news(shown, count, at, hidden, ids, reading), "nixie://news/");
-        Wire.sawNews(this);
-    }
-
-    private void readNews() {
-        if (reading) {
-            return;
-        }
-        reading = true;
-        WebView view = web();
-        final String agent = view == null ? "" : view.getSettings().getUserAgentString();
-        new Thread(new Runnable() {
-            public void run() {
-                Wire.fetchAll(getApplicationContext(), agent);
-                runOnUiThread(new Runnable() {
-                    public void run() {
-                        reading = false;
-                        if (open() && !trail.isEmpty()
-                            && "news".equals(trail.get(trail.size() - 1))) {
-                            newsPage();
-                        }
-                    }
-                });
-            }
-        }).start();
-    }
-
-    private void feedsPage() {
-        java.util.HashMap<String, Integer> taken = new java.util.HashMap<String, Integer>();
-        java.util.HashSet<String> mine = new java.util.HashSet<String>();
-        for (Wire.Feed f : Wire.feeds(this)) {
-            mine.add(f.url);
-        }
-        for (Wire.Rubric r : rubrics()) {
-            int n = 0;
-            for (String u : r.feeds) {
-                if (mine.contains(u)) {
-                    n++;
-                }
-            }
-            if (n > 0) {
-                taken.put(r.name, n);
-            }
-        }
-        WebView view = web();
-        boolean site = view != null && view.getUrl() != null && view.getUrl().startsWith("http");
-        show(Page.feeds(Wire.feeds(this), rubrics(), taken, site), "nixie://feeds/");
-    }
-
-    private int rubricAt = -1;
-
-    private void rubricPage(int index) {
-        if (index < 0 || index >= rubrics().size()) {
-            feedsPage();
-            return;
-        }
-        rubricAt = index;
-        java.util.HashSet<String> mine = new java.util.HashSet<String>();
-        for (Wire.Feed f : Wire.feeds(this)) {
-            mine.add(f.url);
-        }
-        show(Page.rubric(rubrics().get(index), index, mine), "nixie://rubric/");
-    }
-
-    /**
-     * A feed from an address: the address itself, or the feed its page
-     * names. Looked for off the main thread; found, it joins the list.
-     */
-    private void feedFrom(final String url) {
-        if (url == null || !url.startsWith("http")) {
-            return;
-        }
-        WebView view = web();
-        final String agent = view == null ? "" : view.getSettings().getUserAgentString();
-        new Thread(new Runnable() {
-            public void run() {
-                final String[] found = Wire.find(url, agent);
-                runOnUiThread(new Runnable() {
-                    public void run() {
-                        if (found == null) {
-                            flash(Glyph.SETTINGS, Words.s("no_feed"));
-                            return;
-                        }
-                        Wire.add(Main.this, found[0], found[1], "");
-                        Trace.note("feed added by address");
-                        if (open() && !trail.isEmpty()
-                            && "feeds".equals(trail.get(trail.size() - 1))) {
-                            feedsPage();
-                        }
-                    }
-                });
-            }
-        }).start();
+        show(Page.bench(hostOf(web()), calm, Jar.wipeOnExit(this), marked), "nixie://bench/");
     }
 
     /**
@@ -3939,74 +3788,360 @@ public final class Main extends Activity {
         show(Page.homes(homes(), here), "nixie://homes/");
     }
 
-    /** Whether the page in front is showing someone else's words at the moment. */
-    private final java.util.Set<WebView> turned =
-        java.util.Collections.newSetFromMap(new java.util.WeakHashMap<WebView, Boolean>());
-    private boolean turning;
+    /** One tab showing a translation: by which pairs, and how far it has come. */
+    private static final class Turning {
+        WebView view;
+        List<String> way;
+        int lines;
+        int lost;
+        long began;
+        boolean busy;
+        boolean over;
+        boolean asleep;
+    }
+
+    /** The tabs whose page wears a translation now. */
+    private final java.util.HashMap<WebView, Turning> turnings =
+        new java.util.HashMap<WebView, Turning>();
 
     /**
-     * The page in the reader's language. The text is gathered in the page,
-     * handed to a translator that lives elsewhere, and put back node by
-     * node; the markup is never touched. A second press puts the page back
-     * the way it came.
+     * The tabs the reader asked to have translated, and from which language.
+     * It holds for every page opened there next, until the reader asks for a
+     * page's own words back; a page in another language is left as it is.
      */
-    private void turnPage() {
-        final WebView view = web();
-        if (view == null || turning) {
+    private final java.util.HashMap<WebView, String> readIn =
+        new java.util.HashMap<WebView, String>();
+
+    private boolean awake;
+
+    /** A page that waits for its language to be fetched. */
+    private static final class Wanted {
+        WebView view;
+        String url;
+        String from;
+    }
+
+    private Wanted wanted;
+
+    /**
+     * The page in the reader's language. The page is taken apart into runs of
+     * words, each goes through the engine on the phone and comes back into
+     * its place, the ones in sight first. A second press puts the page back
+     * the way it came, also when only half of it is done.
+     */
+    private void turnPage(String told) {
+        WebView view = web();
+        if (view == null || view.getUrl() == null) {
             return;
         }
-        if (turned.contains(view)) {
-            view.evaluateJavascript(asset("unturn.js"), null);
-            turned.remove(view);
-            Trace.note("the page back in its own words");
+        if (told == null && turnings.containsKey(view)) {
+            unturn(view);
             return;
         }
-        turning = true;
-        view.evaluateJavascript(asset("gather.js"), new ValueCallback<String>() {
-            public void onReceiveValue(String size) {
-                view.evaluateJavascript("window.__nixieTurn?window.__nixieTurn.data:'[]'",
+        stopTurning(view);
+        takeApart(view, told, true);
+    }
+
+    /** The next page in a tab that is being read in translation. */
+    private void carryOn(WebView view) {
+        if (readIn.containsKey(view) && !turnings.containsKey(view)
+                && view.getUrl() != null && view.getUrl().startsWith("http")) {
+            takeApart(view, null, false);
+        }
+    }
+
+    private void takeApart(final WebView view, final String told, final boolean asked) {
+        view.evaluateJavascript(asset("turn.js"), new ValueCallback<String>() {
+            public void onReceiveValue(String count) {
+                if (count == null || count.equals("null") || count.equals("0")) {
+                    leaveAlone(view);
+                    if (asked) {
+                        flash(Glyph.SETTINGS, Words.s("no_words"));
+                    }
+                    return;
+                }
+                view.evaluateJavascript(asset("whose.js")
+                    + "(window.__nixieTurn.sample,document.documentElement.lang)",
                     new ValueCallback<String>() {
-                        public void onReceiveValue(String answer) {
-                            ArrayList<String> lines = new ArrayList<String>();
-                            try {
-                                org.json.JSONArray all =
-                                    new org.json.JSONArray(unquote(answer));
-                                for (int i = 0; i < all.length(); i++) {
-                                    lines.add(all.optString(i, ""));
-                                }
-                            } catch (org.json.JSONException broken) {
-                                Trace.note("the page gave nothing to translate");
-                            }
-                            if (lines.isEmpty()) {
-                                turning = false;
-                                flash(Glyph.SETTINGS, Words.s("no_words"));
-                                return;
-                            }
-                            Trace.note("gathered " + lines.size() + " lines");
-                            Tongue.turn(Main.this, lines, Words.name(), Keep.proving(Main.this),
-                                new Tongue.Done() {
-                                    public void back(String[] got) {
-                                        turning = false;
-                                        if (got == null) {
-                                            flash(Glyph.SETTINGS, Words.s("no_translator"));
-                                            return;
-                                        }
-                                        settle(view, got);
-                                    }
-                                });
+                        public void onReceiveValue(String tongue) {
+                            String from = told != null ? told
+                                : tongue == null ? "" : tongue.replaceAll("[^a-z]", "");
+                            turnFrom(view, "null".equals(from) ? "" : from, asked);
                         }
                     });
             }
         });
     }
 
-    private void settle(WebView view, String[] lines) {
-        org.json.JSONArray all = new org.json.JSONArray();
-        for (int i = 0; i < lines.length; i++) {
-            all.put(lines[i] == null ? "" : lines[i]);
+    private void leaveAlone(WebView view) {
+        view.evaluateJavascript("window.__nixieTurn&&window.__nixieTurn.undo()", null);
+    }
+
+    private void turnFrom(WebView view, String from, boolean asked) {
+        if (!tabs.contains(view) || turnings.containsKey(view)) {
+            return;
         }
-        view.evaluateJavascript("(" + asset("settle.js") + ")(" + all.toString() + ")", null);
-        turned.add(view);
+        String into = Keep.into(this);
+        List<String> way = Stock.way(this, from, into);
+        boolean whole = way != null && Stock.missing(this, way).isEmpty();
+        if (!asked && (!whole || !from.equals(readIn.get(view)))) {
+            leaveAlone(view);
+            return;
+        }
+        Trace.note("a page in " + (from.length() == 0 ? "no known language" : from)
+            + ", wanted in " + into);
+        if (from.equals(into)) {
+            leaveAlone(view);
+            flash(Glyph.SETTINGS, Words.s("same_tongue"));
+            return;
+        }
+        if (!whole) {
+            leaveAlone(view);
+            wanted = new Wanted();
+            wanted.view = view;
+            wanted.url = view.getUrl();
+            wanted.from = from;
+            turnScreen("");
+            return;
+        }
+        if (asked) {
+            wanted = null;
+        }
+        Turning t = new Turning();
+        t.view = view;
+        t.way = way;
+        turnings.put(view, t);
+        readIn.put(view, from);
+        view.evaluateJavascript("window.__nixieTurn&&(window.__nixieTurn.from='" + from
+            + "',window.__nixieTurn.whose=" + asset("whose.js") + ")", null);
+        armful(t);
+    }
+
+    /**
+     * The next words of the page, or a look whether there are any: a page
+     * goes on changing after it was translated, and many a site opens its
+     * next article without loading a page at all. Only the tab in front is
+     * worked on.
+     */
+    private void armful(final Turning t) {
+        if (t.over) {
+            return;
+        }
+        if (!awake || t.view != web()) {
+            t.asleep = true;
+            return;
+        }
+        /* The first armful is small: words in sight should change soon. */
+        t.view.evaluateJavascript("window.__nixieTurn?window.__nixieTurn.take("
+            + (t.busy ? 1100 : 500) + "):null", new ValueCallback<String>() {
+                public void onReceiveValue(String said) {
+                    if (!t.over) {
+                        taken(t, said);
+                    }
+                }
+            });
+    }
+
+    private void taken(final Turning t, String said) {
+        try {
+            org.json.JSONObject load = new org.json.JSONObject(said);
+            final org.json.JSONArray marks = load.getJSONArray("marks");
+            org.json.JSONArray lines = load.getJSONArray("lines");
+            if (lines.length() == 0) {
+                if (t.busy) {
+                    t.busy = false;
+                    if (t.view == web()) {
+                        bead(100);
+                    }
+                    Trace.note("translated " + t.lines + " runs in "
+                        + (System.currentTimeMillis() - t.began) + " ms");
+                }
+                t.view.postDelayed(new Runnable() {
+                    public void run() {
+                        armful(t);
+                    }
+                }, 900);
+                return;
+            }
+            if (!t.busy) {
+                t.busy = true;
+                t.lines = 0;
+                t.began = System.currentTimeMillis();
+            }
+            /* A line that changed on a finished page is not worth a sign of work. */
+            double part = load.optDouble("part", 0);
+            if (t.view == web() && part < 0.9) {
+                bead(6 + (int) (part * 92));
+            }
+            Tongue.turn(this, t.way, lines, new Tongue.Done() {
+                public void back(String[] got, String trouble) {
+                    if (!t.over) {
+                        laid(t, marks, got, trouble);
+                    }
+                }
+            });
+        } catch (org.json.JSONException gone) {
+            /* The page went on without us: another took its place. */
+            stopTurning(t.view);
+        }
+    }
+
+    private void laid(Turning t, org.json.JSONArray marks, String[] got, String trouble) {
+        if (got == null && !"turn_old".equals(trouble) && t.lines > 0 && ++t.lost < 4) {
+            /* One armful the engine choked on keeps its own words; the rest goes on. */
+            got = new String[marks.length()];
+            java.util.Arrays.fill(got, "");
+        }
+        if (got == null) {
+            if (t.lines == 0) {
+                unturn(t.view);
+            } else {
+                stopTurning(t.view);
+                readIn.remove(t.view);
+            }
+            flash(Glyph.SETTINGS, Words.s(trouble));
+            return;
+        }
+        t.lines += got.length;
+        org.json.JSONArray lines = new org.json.JSONArray();
+        for (int i = 0; i < got.length; i++) {
+            lines.put(got[i]);
+        }
+        t.view.evaluateJavascript("window.__nixieTurn&&window.__nixieTurn.lay("
+            + marks + "," + lines + ")", null);
+        armful(t);
+    }
+
+    /** The tab that has come to the front goes on from where it stopped. */
+    private void rouse() {
+        Turning t = turnings.get(web());
+        if (t != null && t.asleep && awake) {
+            t.asleep = false;
+            armful(t);
+        }
+    }
+
+    /** Stops the work on this tab's page, or on all of them when none is named. */
+    private void stopTurning(WebView view) {
+        for (Turning t : new ArrayList<Turning>(turnings.values())) {
+            if (view == null || t.view == view) {
+                t.over = true;
+                turnings.remove(t.view);
+                if (t.busy && t.view == web()) {
+                    bead(100);
+                }
+            }
+        }
+    }
+
+    private void unturn(WebView view) {
+        stopTurning(view);
+        readIn.remove(view);
+        leaveAlone(view);
+        Trace.note("the page back in its own words");
+    }
+
+    /** Languages: which one to read in, which are on the phone, and what the page in front needs. */
+    private void turnScreen(String trouble) {
+        String into = Keep.into(this);
+        String mine = Words.name();
+        ArrayList<String[]> rows = new ArrayList<String[]>();
+        for (String code : Stock.sources(this, into)) {
+            List<String> way = Stock.way(this, code, into);
+            boolean whole = Stock.missing(this, way).isEmpty();
+            rows.add(new String[] {code, Stock.title(code, mine),
+                String.valueOf(Stock.weigh(this, whole ? way.subList(0, 1)
+                    : Stock.missing(this, way))), whole ? "1" : "0"});
+        }
+        java.util.Collections.sort(rows, new java.util.Comparator<String[]>() {
+            public int compare(String[] a, String[] b) {
+                return a[3].equals(b[3]) ? a[1].compareToIgnoreCase(b[1]) : b[3].compareTo(a[3]);
+            }
+        });
+        ArrayList<String[]> targets = new ArrayList<String[]>();
+        for (String code : Stock.targets()) {
+            targets.add(new String[] {code, Stock.name(code, mine)});
+        }
+        String need = null;
+        long weight = 0;
+        String word = trouble;
+        if (wanted != null && !Stock.busy()) {
+            List<String> way = Stock.way(this, wanted.from, into);
+            if (way != null) {
+                need = wanted.from;
+                weight = Stock.weigh(this, Stock.missing(this, way));
+            } else if (word.length() == 0) {
+                word = wanted.from.length() == 0 ? "no_tongue"
+                    : wanted.from.equals(into) ? "same_tongue" : "no_way";
+            }
+        }
+        WebView view = web();
+        boolean site = view != null && view.getUrl() != null && view.getUrl().startsWith("http");
+        show(Page.turn(into, targets, rows, site,
+            need, need == null ? "" : Stock.name(need, mine), weight,
+            Stock.busy() ? Stock.title(Stock.fetching(), mine) : null, Stock.percent(), word),
+            "nixie://turn/");
+    }
+
+    private boolean onTurnScreen() {
+        return open() && !trail.isEmpty() && "turn".equals(trail.get(trail.size() - 1));
+    }
+
+    private void fetchTongue(String from) {
+        final List<String> way = Stock.way(this, from == null ? "" : from, Keep.into(this));
+        if (way == null || Stock.busy()) {
+            return;
+        }
+        /* Fetched for a page whose language nobody could tell: now somebody has. */
+        if (wanted != null && Stock.way(this, wanted.from, Keep.into(this)) == null) {
+            wanted.from = from;
+        }
+        Stock.fetch(this, from, Stock.missing(this, way), new Stock.Heard() {
+            public void step(final int percent) {
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (!isDestroyed() && onTurnScreen()) {
+                            panel.evaluateJavascript("window.got&&got(" + percent + ")", null);
+                        }
+                    }
+                });
+            }
+
+            public void done(final String trouble) {
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        fetched(trouble);
+                    }
+                });
+            }
+        });
+        turnScreen("");
+    }
+
+    /** A language is here: the page that asked for it is translated, if it is still in front. */
+    private void fetched(String trouble) {
+        if (isDestroyed()) {
+            return;
+        }
+        boolean here = onTurnScreen();
+        if (trouble != null) {
+            if (here) {
+                turnScreen(trouble);
+            } else if (trouble.length() > 0) {
+                flash(Glyph.SETTINGS, Words.s(trouble));
+            }
+            return;
+        }
+        Wanted w = wanted;
+        List<String> way = w == null ? null : Stock.way(this, w.from, Keep.into(this));
+        if (way != null && Stock.missing(this, way).isEmpty() && w.view == web()
+                && w.url != null && w.url.equals(w.view.getUrl()) && (here || !open())) {
+            wanted = null;
+            shut();
+            turnPage(w.from);
+        } else if (here) {
+            turnScreen("");
+        }
     }
 
     /**
@@ -4638,85 +4773,39 @@ public final class Main extends Activity {
             startActivityForResult(out, LOG);
             return true;
         }
-        if (what.startsWith("newsrefresh")) {
-            readNews();
-            newsPage();
-            return true;
-        }
-        if (what.startsWith("newsopen")) {
-            String url = said(what, "u");
-            if (url != null && reachable(url)) {
-                shut();
-                go(url);
+        if (what.startsWith("turninto")) {
+            String into = said(what, "v");
+            if (Stock.targets().contains(into)) {
+                Keep.saveInto(this, into);
             }
+            turnScreen("");
             return true;
         }
-        if (what.startsWith("news")) {
-            newsPage();
+        if (what.startsWith("turnfetch")) {
+            fetchTongue(said(what, "v"));
             return true;
         }
-        if (what.startsWith("topic")) {
-            Wire.hide(this, said(what, "id"), "1".equals(said(what, "on")));
-            newsPage();
+        if (what.startsWith("turnstop")) {
+            Stock.stop();
             return true;
         }
-        if (what.startsWith("feedcat")) {
-            try {
-                rubricPage(Integer.parseInt(said(what, "i")));
-            } catch (RuntimeException broken) {
-                feedsPage();
+        if (what.startsWith("turndrop")) {
+            if (!Stock.busy()) {
+                stopTurning(null);
+                Tongue.drop();
+                Stock.remove(this, said(what, "v"), Keep.into(this));
             }
+            turnScreen("");
             return true;
         }
-        if (what.startsWith("feedadd") || what.startsWith("feeddrop")) {
-            String url = said(what, "u");
-            if (what.startsWith("feedadd")) {
-                Wire.add(this, url, "", said(what, "c"));
-            } else {
-                Wire.drop(this, url);
-            }
-            String at = said(what, "i");
-            if (at != null) {
-                try {
-                    rubricPage(Integer.parseInt(at));
-                } catch (RuntimeException broken) {
-                    feedsPage();
-                }
-            } else {
-                feedsPage();
-            }
+        if (what.startsWith("turnfrom")) {
+            shut();
+            turnPage(said(what, "v"));
             return true;
         }
-        if (what.startsWith("feedall") || what.startsWith("feednone")) {
-            try {
-                int at = Integer.parseInt(said(what, "i"));
-                Wire.Rubric r = rubrics().get(at);
-                if (what.startsWith("feedall")) {
-                    Wire.addAll(this, r.feeds, r.name);
-                } else {
-                    for (String u : r.feeds) {
-                        Wire.drop(this, u);
-                    }
-                }
-                rubricPage(at);
-            } catch (RuntimeException broken) {
-                feedsPage();
-            }
-            return true;
-        }
-        if (what.startsWith("feedurl")) {
-            feedFrom(said(what, "u"));
-            return true;
-        }
-        if (what.startsWith("feedsite")) {
-            WebView view = web();
-            if (view != null) {
-                feedFrom(view.getUrl());
-            }
-            return true;
-        }
-        if (what.startsWith("feeds")) {
-            feedsPage();
+        if (what.startsWith("turn")) {
+            wanted = null;
+            turnScreen("");
             return true;
         }
         if (what.startsWith("dim")) {
@@ -4736,16 +4825,9 @@ public final class Main extends Activity {
             look();
             return true;
         }
-        if (what.startsWith("proving")) {
-            Keep.saveProving(this, "on".equals(said(what, "v")));
-            Trace.note("proving translation " + Keep.proving(this));
-            benchPage();
-            return true;
-        }
         if (what.startsWith("benchreset")) {
             calm = false;
             Keep.saveCalm(this, false);
-            Keep.saveProving(this, false);
             Jar.setWipeOnExit(this, false);
             for (String host : Jar.kept(this)) {
                 Jar.setMode(this, host, Jar.USUAL);
@@ -5245,7 +5327,47 @@ public final class Main extends Activity {
         }
     }
 
+    private boolean falling;
+
+    /**
+     * Every view of the browser, seen or not, lives in one process of the
+     * engine's; when that goes, each of them says so. They are all made
+     * again once.
+     */
+    private void fallen() {
+        if (falling) {
+            return;
+        }
+        falling = true;
+        Trace.note("the engine's process went");
+        field.post(new Runnable() {
+            public void run() {
+                falling = false;
+                stopTurning(null);
+                Tongue.fell();
+                if (panel != null) {
+                    trail.clear();
+                    stage.removeView(panel);
+                    panel.destroy();
+                    panel = null;
+                }
+                if (!isDestroyed()) {
+                    remake();
+                    paint();
+                }
+            }
+        });
+    }
+
     private final class Pilot extends WebViewClient {
+        /** The engine's process went: the tabs are made again where they were, not lost with it. */
+        @Override
+        public boolean onRenderProcessGone(WebView view,
+                android.webkit.RenderProcessGoneDetail detail) {
+            fallen();
+            return true;
+        }
+
         /**
          * Every request passes here, off the main thread. Nothing is changed
          * or held back; the address is only noted, if it names something
@@ -5276,7 +5398,14 @@ public final class Main extends Activity {
                 }
             }
             if ("nixie".equals(scheme)) {
-                return spoken(where);
+                /* A site has no say in the browser's own affairs. The two
+                   words our page for a lost address needs, and no other. */
+                String word = where.getSchemeSpecificPart();
+                if ("retry".equals(word) || "home".equals(word)) {
+                    return spoken(where);
+                }
+                Trace.note("a page's command refused");
+                return true;
             }
             if (scheme != null && !scheme.equals("http") && !scheme.equals("https")) {
                 elsewhere(where);
@@ -5324,6 +5453,9 @@ public final class Main extends Activity {
 
         @Override
         public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+            /* A new page comes in its own words; whether it keeps them is
+               settled when there is something of it to see. */
+            stopTurning(view);
             sided(view);
             if (view != web()) {
                 return;
@@ -5341,7 +5473,13 @@ public final class Main extends Activity {
         }
 
         @Override
+        public void onPageCommitVisible(WebView view, String url) {
+            carryOn(view);
+        }
+
+        @Override
         public void onPageFinished(WebView view, String url) {
+            carryOn(view);
             /* A site kept out forgets the visit as soon as the page is done,
                in whichever tab it was. */
             noted(view, url);
@@ -5493,6 +5631,9 @@ public final class Main extends Activity {
         public boolean onCreateWindow(WebView view, boolean dialog, boolean touched,
                 Message answer) {
             WebView child = make();
+            if (readIn.containsKey(view)) {
+                readIn.put(child, readIn.get(view));
+            }
             tabs.add(child);
             live = tabs.size() - 1;
             face();
@@ -5592,6 +5733,7 @@ public final class Main extends Activity {
             tabs.get(i).destroy();
         }
         tabs.clear();
+        Tongue.drop();
         super.onDestroy();
     }
 }
